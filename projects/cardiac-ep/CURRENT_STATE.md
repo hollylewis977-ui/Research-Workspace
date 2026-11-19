@@ -1,54 +1,83 @@
 # 当前状态
 
 ## 控制
-- updated-at: 2026-11-02
+- updated-at: 2026-11-19
 - queue-status: pushing
 - search-contract: either
-- evidence-ceiling: proof-draft
+- evidence-ceiling: proof-draft；本页Pure长窗/替代器结果最高partial-result。
 
-## 题目与范围
-- 正式陈述：见 problem.md P0，仅输入 0–500 ms 观测，预测 502–1000 ms 的 V/Ca 与激活事件。
-- 范围排除：几何个体化与参数反演（第二道题 personalization）；三维 crn 数据；真实患者验证。
-- 执行约束：当前10/19训练明确使用254服务器Slurm；10/17本地授权仅解释当时推理加速及低维NODE历史实验。10/23研究者仅允许本次本地新增Pure测试例b022_s02推理/绘图，默认Slurm规则不变；其他既有远程作业不改。
+## 研究者两个目标
 
-## 当前状态
-- 最强可用结果：AR-BASE-002（proof-draft，旧 AR 基线复现）；NODE-GRAPH-003（proof-draft，ODE 第 3 轮 90 例双场改善）；NODE-GLOBAL-SCREEN-001（experimental，hard-H 筛选）；NODE-BOUNDARY-001（partial-result，边界记忆分支实现检查通过，真实数据 0 更新）。
-- 实时训练查询（11/2 11:11 +08:00）：九组已有2组完成训练/测速/60val；pure_baseline于10/18完成500轮/100000更新，best epoch418；pure_multi于10/29完成相同预算，best epoch482（epoch均从0起）。第三组pure_multi_hard为7186_2/JobId7614，RUNNING、Restarts=0，已完成165/500轮、33000/100000更新（33%），日志11:02更新；余6组JobArrayTaskLimit，7187等待汇总。旧7176/7177未改。本次仅查询下载，未改作业；完成依据原始产物。
-- 既有中途结果：NODE-PURE-INTERIM-001（experimental，中途权重90例完整测试）。10/14 Slurm7275/7276均完成exit0：冻结Pure best epoch246（49400更新；冻结时原训练完成277轮），90例全窗病例平均V5.613mV/Ca37.386nM、激活F1 .8892、下降F1 .9391、首次激活漏检5.343%、误激活1.477%、匹配MAE5.234ms；相对旧ODE第4轮均值误差降低67.48%/68.36%，V90/90、Ca89/90例改善。全部预测有限。该中途权重RTX4090实测完整rollout中位3.518秒/例，90例含指标/首两例出图约1123秒；不等于500轮最终模型。证据results/neural_ode_full500/evaluation_20261014/，comparison/report.md及PNG/CSV已下载。旧ODE第3/4轮为AR初始化后短微调，本轮Pure从零，训练预算/监督/选模/clamp不同，比较不证明架构因果；测试集已暴露，未新增独立复现。原九组训练未改。
-- 待研究者决定：P0 的验收阈值未填；neural-ode-one-day 轻量候选是否实施；AR-BASE-001 何时进入 claim-audit。
-- 正式图现状：archive/neural_ode_results_reorg_20261102/NeuralODE/results/ode_pure/eval/plots/（254为evaluation_20261014/plots_sci_20261014/）含b022_s00、b022_s01与10/19新增失效例b023_s13各4张PNG，三行真值/预测/误差×三列600/800/1000ms、viridis/magma、单帧NRMSE，共15PNG，snapshot_errors.csv共9行。b023_s13为epoch246权重90例中全窗V RMSE最大者（13.785mV/142.327nM、激活F1 .570、首次激活MAE31.87ms），Slurm7368 exit0/14.55秒（rollout导出7.7秒、绘图5.1秒），逐帧误差与test90指标一致，显示范围单独计算，不与b022两例比色；预测800ms后在右下生成真值没有的激活波。纯推理时延沿用10/14测速（同权重RTX4090中位3.518秒/例）。plot_snapshot_sci.py新增--cases。10/14–10/15的重绘、覆盖与交付整理五条记录已原文移入progress.md 2026-10-19节；运行区archive/neural_ode_full500/evaluation_20261014/plots_sci_20261019_b023s13/。
+权威定义：[problem.md](problem.md)“研究者确认的两阶段目标”；来源为研究者本轮完整澄清。
 
-### 实验总表（设定 → 结果在哪 → 结果 → 问题）
+1. 目标一：带H/不带H的Pure ODE分别训练，0–500ms输入，train病例500–1000ms可作监督；test仅0–500ms输入预测500–1000ms。
+2. 目标二：两分支分别从各自目标一权重微调，仅用test的0–500ms初始化后持续自主向后推，2000ms以后也可继续，保持内部记忆且不补真值。500–2000ms/重点1000–2000ms是当前监督和首次量化范围；自由窗口终点开放。可执行、长期稳定、长期准确分别验证，见GAP-OPEN-HORIZON。
+3. 蒸馏/快速预测替换对应阶段和分支的预测器，任务与输入边界不变；长窗教师须为该分支微调后的权重，不能把一个带H教师/替代器的结果记为两个分支都完成。
+4. 测试未来只用于评分/预测后绘图；val未来用于评分/选模，均不进入该病例预测计算。500ms为观测锚点，当前2ms网格近窗计分502–1000ms、后段1002–2000ms。
+5. 目标二使用train长窗标签是合法微调，不能拿目标一监督上限否定它或称其泄漏。比较先标阶段、分支及父/微调后教师/替代器SHA，再报告标签覆盖与资源差异。
 
-10/24图：plots/complete_ap_three_cases/已换低误差点（V2.72/3.21/2.48%、Ca1.50/1.69/1.03%；分母150mV/1200nM，评502–1000ms）。16例预测中按误差选点，非总体性能；95%复极≤990ms、末值距基线≤3mV。等级experimental；冻结archive/complete_ap_search_20261024/session_007/；详见progress。
 
-10/23新增正式图：Pure epoch246、测试集按文件顺序取下一未绘病例b022_s02；本次明确授权本机运行。交付archive/neural_ode_results_reorg_20261102/NeuralODE/results/ode_pure/eval/plots/b022_s02/（4PNG+CSV+量化JSON），250帧误差与原test90一致；全窗固定量程NRMSE(V/Ca)2.864710%/1.229194%（分母150mV/1200nM）。冻结源码、预测、核查与日志archive/visualizetions_20261023/session_001/；沿用NODE-PURE-INTERIM-001，不提升证据等级。
-同例原始数据追查：直接读batch022/sample02的0–2000ms，导出真值251帧与原NPZ经既定归一化往返逐值一致；最后上冲778ms，最后V>−20mV帧812ms，1000ms V[−80,−77.4375]mV，后段无新上冲。该例为活动终止，图中主要是复极/Ca回落；真值图在同目录raw_truth/，证据archive/dataset_checks/truth_b022s02_20261023/session_001/。仅本次同例本地追查，未扩大计算授权。
+6. 主门：750例=600train/60val/90test，带H/无H各做监督与无监督微调→可续神经学生。末窗1502–2000ms250帧、病例等权V/Ca分别监督≤7%/无监督≤10%，替代旧整窗5%；三窗并列。每轮600覆盖、全60验证、固定后全90测试；旧小试非全量。
+7. AI替代CRN：仅真实≤500ms初始化，部署由学习状态续推，不求解CRN方程；物理仅离线。无监督11/10起按研究者选定只用≤1000ms标签（父/训练/蒸馏/选模），见problem.md；监督可至2000ms。
 
-| 实验 | 设定 | 结果在哪 | 结果 | 问题 / 限制 |
-|---|---|---|---|---|
-| AR 七组消融 | baseline/mixed/noise/range/clamp/events/nogru 各一次，500 轮/100000 更新，训练与选模均 ≤500 ms，90 例测试只输入 0–500 ms | results/ar/audit_20261008/summary.json；report.md、full/suite.json、analysis/summary.json | 病例平均 V/Ca RMSE：baseline 53.65/293.2，mixed 55.25/281.0，noise 50.79/215.5，range、clamp 同 baseline，events 51.86/272.0，nogru 38.14/271.2；旧基线晚期 66.80 mV/405.65 nM，首次激活漏检 46.86%，下降 F1 .180 | nogru 激活 F1 仅 .179，不能单看场误差；range 活跃轮数 0；单种子；测试集已用于诊断，不再是盲测；分析结论见台账 AR-* |
-| PCA-GRU/MLP 对照 | 固定 PCA256+256 基底，GRU256 与无记忆 MLP，≤500 ms 选模 | 服务器 code/pca；slurm/pca.md | 未提交作业 | 待 AR 量化后启动 |
-| Neural ODE 第 3/4 轮 | 无 PCA，V/Ca/h 联合 RK4；AR 权重初始化后各 40 更新微调；训练标签可至 1000 ms，测试只输入 ≤500 ms | results/neural_ode/session_20260916/{report.md,budget.json}，round_4_graph_memory_bce/ | 第 3 轮 90 例全窗 25.77 mV/170.8 nM 对 AR 53.65/293.2，90/90 改善；第 4 轮双场与下降事件显著改善，激活 F1 .567 低于 AR .571 | 激活 F1、早期 Ca 未达标，联合验收未通过；四轮名额用完；与 AR 的监督/选模协议不同，不能单独证明架构因果 |
-| 空间记忆 H 六组 | code/NeuralODE_GlobalMemory；预训练/从零 × 节点 h/区域 H/硬约束 H，各 80 更新、8 epoch 课程、12 例验证 | results/neural_ode_global_memory/session_20261002/screen/、screening_review.json；Slurm 7162 | baseline/multi/multi_hard V 22.97/22.96/17.57 mV，Ca 148.1/148.4/134.7 nM，Dice .495/.500/.567；三组从零约 35.8 mV/336 nM、Dice .171 | hard 激活时间 MAE 25.2→35.5 ms、误激活 .65%→4.41%，不是全面改善；80 更新不能否定从零；预算 6395 s/6 组已用完 |
-| 纯导数 ODE | code/NeuralODE_Pure，直接输出 du/dt、dh/dt，无 AR 增量参数化；无H基线84,546、multi89,280参数 | results/neural_ode_pure/session_20261008/；中途测试results/neural_ode_full500/evaluation_20261014/ | 7275/7276完成：epoch246权重90例V5.613mV/Ca37.386nM，激活F1 .8892，漏检5.343%；完整rollout中位3.518秒/例 | 单种子中途权重，非500轮完成；旧AR/ODE训练与选模协议不同；尚无独立数值复现 |
-| 九组 500×200 正式训练 | 各100000更新、单卡串行；best测速3例/暖2/重复5及60val | results/neural_ode_full500/session_20261009_recovery/；本次证据archive/neural_ode_full500/status_20261102_1109/ | 11/2：Pure基线/区域H均完成；60val病例均值V/Ca RMSE分别5.132mV/38.125nM、4.380mV/30.034nM，激活F1 .883185/.897244；4090完整模型推理中位3.606/5.155s，排除I/O；hard-H完成165/500轮 | 此行为60val；最终best的90test见NODE-PURE-MEMORY-TEST90-001，不能称H全面改善。余6组等待，7187未汇总，旧7176/7177依赖勿动 |
+## 分支覆盖与可用结果
 
-## 活动前沿
-- 11/2训练加速NODE-PECE-TRAIN-001：同hard-H epoch134，实际连续20更新RK4/Heun分组/PECE分组258.029/113.596/110.508s（含取数，不含验证/保存），wall加速2.271/2.335倍；纯更新245.345/104.311/104.510s，后两者近等速，峰值显存6.270/8.942GB。三组3val短训后均退化，仅支持速度、不证明长期收敛；优先Heun分组作为候选。新增可微PECE及分组checkpoint，默认RK4、resume与原队列不改。8374/8378/8380成功；8379汇总重复目录失败已修复，33既有检查与梯度/重载通过；experimental。交付NeuralODE/results/training_speed/pece_20261102/，冻结archive/pece_training_20261102/；此前Heun60val见NODE-SOLVER-TRAIN-001。
-- 11/2两组最终best90test已完成：无区域/区域H的平均NRMSE V3.208/2.767%、Ca2.948/2.337%（每例全窗后90例等权，分母150mV/1200nM）；激活F1 .888409/.899753，首次漏检4.575/4.755%；4090纯模型平均3.509/5.096s/例。H平均场误差更低但漏检略增、推理更慢，V79/90、Ca54/90例改善。Slurm8295 COMPLETED/0:0；NODE-PURE-MEMORY-TEST90-001，experimental、单种子/已暴露二维合成测试，非独立复现。交付NeuralODE/results/test90/；冻结archive/pure_memory_test90_20261102/session_001/。正式图六病例共36张于NeuralODE/results/plots/{pure_baseline,pure_multi}/<病例>/，同批error/metadata/traces.csv/comparison/量化CSV在archive/neural_ode_results_reorg_20261102/NeuralODE/results/ode_pure/eval/test90_final_20261102/plots/（8333/exit0）；绘图冻结archive/pure_memory_plots_20261102/session_001/。
-- 10/26 Pure246全部90test逐帧误差图已由既有7275报告汇总（无新推理）：502–1000ms，每例43573节点空间RMSE后病例等权均值；600/800/1000ms的V/Ca NRMSE均值为2.436/1.210%、3.999/3.411%、4.816/4.837%，固定分母150mV/1200nM，阴影为病例25%–75%分位区间。交付archive/neural_ode_results_reorg_20261102/NeuralODE/results/ode_pure/eval/test90/time_errors/，CSV保留全部90×250帧；254 CPU Slurm7610通过，冻结archive/test90_time_errors_20261026/session_002/。沿用NODE-PURE-INTERIM-001的experimental范围（中途权重、二维合成、测试历史已暴露）。
-- 10/22核实7440已完成250轮/50000，best21600/108轮未变。7548实测90test单帧平均NRMSE(V/Ca,%):600ms9.677/7.769、800ms13.353/12.767、1000ms14.401/16.760，分母150mV/1200nM。非3val或窗口均值；NODE-LATENT-TEST90-SNAP-001。证据archive/latent_test90_snapshots_20261022/session_001/，交付archive/neural_ode_results_reorg_20261102/NeuralODE/results/latent/test90/。
-- 最小开放缺口：GAP-S1-1（闭包未检验）。
-- 活动路线：A5 区域记忆态 H（九组正式训练）；A1 AR 七组审计作对照。
-- 值得记住的阻塞路线：A4 直接时间查询（missing-tool，无严格选模开关）；A3 的协议差异未统一。
+| 阶段/分支 | 已记录权重与证据 | 当前覆盖 |
+|---|---|---|
+| 目标一·无H | pure_baseline，best epoch418，SHA ec50ab97…；NODE-PURE-MEMORY-TEST90-001 | 已训练500轮，完整90例短窗V3.208044%/Ca2.947906%，激活F1 .888409 |
+| 目标一·带H | pure_multi，best epoch482，SHA 5dad5b13…；同一台账 | 已训练500轮，完整90例短窗V2.767024%/Ca2.337073%，F1 .899753 |
+| 目标二·无H | ec50ab97…→40更新0392da8d…→累计60更新56bbf183… | 9229/9230完成，完整60val/90test与9240指标复算通过；后段90test V9.990495%/Ca9.068635%，仅该有限均值；GAP-G2-NOH覆盖已补齐 |
+| 目标二·带H | pure_multi父权重→40更新67db848b…→累计60更新d17208ab…；NODE-LONG-HORIZON-TEST90-001及续调记录 | 已有90例长窗结果与自由窗口入口；不代表无H分支完成 |
+| 目标二·替代器 | 当前encoded_kernel对应带H长窗教师d17208ab…；NODE-ENCODED-KERNEL-MILLISECOND-001 | 600train轨迹检索型替代器，非两个分支均完成的NN蒸馏 |
 
-## 下一回合
-- 目标：跟踪7186_2/7614的hard-H及后续6组串行 → 7187汇总；前两组已完成best测速/60val/90test；最终与AR七组按协议差异配对。
-- 验收：neural-ode-full500 的 C1–C5；不解除旧 7176/7177 依赖，不追加训练组。
+各NRMSE均为固定分母V150mV/Ca1200nM。目标一结果是各自未作长窗微调的权重；目标二必须引用对应微调后权重，不能混用。
 
-## 证据指针
-- 台账 ID：AR-BASE-002、NODE-GRAPH-003、NODE-GLOBAL-SCREEN-001、NODE-BOUNDARY-001、NODE-PURE-INTERIM-001。
-- claim-map 节点：A1、A3、A5、E4；GAP-S1-1、GAP-E4-1。
-- 直接证据文件：results/neural_ode_full500/evaluation_20261014/；results/neural_ode_full500/session_20261009_recovery/status_20261014_1426/；results/ar/audit_20261008/summary.json。
-- 自动 Codex 队列至今未真实运行；所有记录由交互式会话维护。2026-10-13 之前的叙述段已逐字移入 progress.md。
+## 长窗、替代器与审计边界
+
+- 带H目标二：40更新固定90后段V9.610623%/Ca8.950470%；累计60更新d172后段9.296750%/8.470612%，60val10.604459%/9.934873%。每例先对500帧×43573节点算RMSE/固定分母，再病例等权，已过研究者“后段两场病例平均<10%”线；不等于逐例/逐时刻/事件均达标。d172激活F1 .174559，后段V51/Ca50例≥10%，事件与波前仍是缺口。
+- 同d172权重Heun1ms/四Triton核/CUDA图：RTX5090固定90后段V9.343180%/Ca8.543984%，纯模型热推理均.818855s、最大.842708s；是原ODE实现/积分器加速，存在精度代价，非当前约69ms检索器。证据archive/性能实验/推理/融合积分/session_010..012。
+- 带H长窗替代器mix=.5/K2/tau100：固定90近窗V2.207493%/Ca2.305726%，后段4.158226%/3.974876%；GPU热均59.18ms，CPU输入至CPU输出均69.14/最大70.57ms，加载/IO/归一化等另计。满足约300ms工程预算；参数13.78GB、峰显存25.54GB，额外600train轨迹标签/存储成本单列。近窗活动误差与首次漏检退化，后段仍V14/Ca13例≥10%；不称事件全面保真。完整范围见archive/历史资料/快速预测/encoded_kernel_release.md。
+- 当前短窗图pure_baseline/pure_multi属于目标一，encoded_kernel图属于带H目标二替代器。9226独立物理复算六例168项全场/单帧/单点NRMSE一致，test未来未作输入；9227只改曲线标题/图例，未改数值。审计表NeuralODE/results/plots/encoded_kernel/nrmse_check.csv，固定节点4610/16113/31927。应按阶段解释这些图，不把阶段二合法长窗标签判作违背整体任务。
+- 旧test开发暴露、单种子/有限初相位、二维CRN与形变坐标未入动力学限制保留；不推患者能力、一般21维闭包或2000ms外精度。P0联合事件验收阈值及一般闭包GAP-S1-1仍未关闭，独立认证等级不因整理或同会话复算提高。
+
+## 原路线与运行记录
+
+- 九组历史查询见progress及runs/20261106-progress-check/remote_status.txt；11/7实时7186_2仍RUNNING，其余旧等待/依赖未改，不能把历史状态当新进度。
+- 原AR七组AR-BASE-002、ODE第3轮NODE-GRAPH-003仍为proof-draft，采用各自历史协议，不拿严格≤500ms监督AR约束覆盖当前Pure任务。理论/扩散/池化/V–Ca耦合及失败候选的详细数值、适用范围和源路径见台账、ideas与progress；未据有限诊断宣称正式NN改善。
+- 原长状态全文已逐字迁入progress.md“2026-11-06 两阶段完整目标确认前的短状态迁存”，包括历史40/60更新、检索K3、其他路线与全部旧证据指针；本页只留恢复索引。
+
+## 下一动作
+
+- 用户已排除部署CRN/19态积分/重模拟，只做AI代理；A37补丁已server冻结并撤回至ft6f1，A38不执行。A39/9409纯AI输出梯度诊断完成0更新：真实GT上穿组无exact-zero盲点，signed主要改变反向变化惩罚且局部有反作用，未证明根因或精度提升；见AI-EVENT-OUTPUT-GRADIENT-001。不据常值反例直接扩训或替换父模型。
+- A40 signed事件8步两臂拒绝，正式父保留；12val结果见AI-SIGNED-EVENT-TRAINING-001。
+- A41 strict-P500 AR9f39：9420全90整窗V43.1772%/Ca37.9368%，未过10%且差于persistence；9422原过去验证复现约1.982/1.567%。GPU模型均1.875s。见AR-OBSERVATION-ONLY-LINEAGE-001。
+- 旧A42的GT/近窗KD失败和终态限制保留在STATEFUL-STUDENT-TRAINING-001；本轮纠正为全窗teacher KD，见下。
+- A44两支128均完成：9498无H12val8.7153/7.5592%，护栏失败；9499/H末128为9.1820/7.8598%、best32，护栏过但未5%。均不交新90；联合干预见PURE-SUPERVISED-128-001。
+- 目标二替代器比较以同分支微调后教师为参照，同时报告500–1000与1000–2000ms的场/波前/事件和完整单例约300ms时延。A4-KERNEL-EVENT-ATTRIBUTION-20261106仍为未提交的目标二局部诊断，不是新的输入协议。
+- 自由窗口/蒸馏联合目标包含2000ms后持续推进：学生须有可延续状态/动力学。原普通ODE接口无2000ms上限；四核快版也固定750帧/不返回状态，69ms检索器和TrajectoryStudent亦固定输出，开放终点未完成。9231只核带H五点至3k；更长精度需同病例独立参考。每窗/累计速度分报，要求见problem.md；所有计算继续254 Slurm。
+- 9231：H d172、val020/s00仅5点至3k有限；3k Vmax118.41mV、Ca1670–7694nM，2k已有负Ca，仅漂移信号、无远期真值。部署固定权重、完整状态续推，不按窗重编码/微调；详problem.md与NODE-OPEN-HORIZON-9231。
+- 已确认离线多窗监督、部署固定权重接完整状态；plain/full完整rollout后算loss/backward符合基本协议，9229→9230已完成。方案同意不等于长期精度验收。
+- 无标签物理试验保留h/H、短H5dad父及≤1000标签/选模，全部固定后评分；q19仅训练辅助。静态读出9239/9244、首个动态q9260均未达10%；完整数值、校准/初始化、梯度和失败范围见TRIAL-001及COMPANION-001/002。9258原RHS刚性Radau参考核查仅支持有限q数值；9264帧间速率必要检查不证明连续闭包充分，不重复同配置追加更新。
+- A43/B新boxNN/训练指数中点32步完整90失败：H52.7154/20.3977%、noH37.6125/20.4057%，均0/90双场≤10%；9502/03已核交付，接续使能非精度。详PHYSICS-INFORMED-NEURAL-STATE-001。
+- A45/384完整90均未10%：H17.9866/15.0027%、无H29.7780/15.6956%，均0/90双场≤10%；9524/9516量化已交付。仅AR8历史预训，见PAST-ENCODER-PRETRAINING-001。
+- 9283/9285历史物理单例原行迁存progress“9530后短状态历史物理单例原文迁存”；范围仍限COMPANION-007/008，不作AI成绩。
+- A11–23历史物理/初始化/接口/干预的完整旧状态行逐字迁存progress同日A28准入前短状态索引迁存；直接证据仍见COMPANION-009–020及STUDENT-INTERVENTION-001。物理单例改善不代表Pure两支或可续快学生达标；所有旧失败与适用范围保留。
+- 9358：两正式父各60更新、58例；仅44/600例有完整2k监督，选中新增20更新仅1/15长窗例在1502–2000有激活。非短预训总覆盖/因果证明；该联合覆盖小试A24已未通过，见TEACHER-COVERAGE-001。
+- A24两支与A28四臂均拒，正式d172/56bb保留；原数值/限制逐字迁存progress“2026-11-08短状态旧诊断原文迁存”，证据COVERAGE-TRIAL-001及STATE-GRADIENT-TRAINING-001。
+
+- 激活9383：末窗43真活动中H40/H60零事件20/23例，非35；H60末窗F1.001335。A29/9388保序失败保留；A30/9393正系数修复16s完成，同两train例/1024节点初值影响小、ZOH/linear重建敏感性明显，未证真q/未来精度。详SODIUM-RECOVERY-AFFINE-001/数学note14.8；不能只加q就称波恢复。
+- A31不支持名义rate-cap硬超限；A32漏节点仍有变化，非普遍平直静息/提前。原文迁存同上；证据FIELD-RATE-CAP-001、VOLTAGE-FAILURE-TYPE-001。
+- 9518条件q13非真q；9517过去窗非未来精度。详NODE-CONDITIONAL-GATE-PRIOR-001、NODE-AR-MATCHED-PAST-001。
+- 9519 TIMEOUT/partial禁用；9523 U128 train-oracle3.3604/3.5568%→9540 U256600例2.5922/2.5898%，非预测；NODE-TRAIN-SPATIAL-POD-001。
+- A46完整AR49+NNq：9521完成1152，9525冻90、9528独立评分V38.9358/Ca29.8140%，未10%、0/90双场达门；NODE-FULL-AR-GATE-PRIOR-001。
+- 11/11：9705 H二轮，首轮60val末窗18.78/14.58%；无H非有限梯度范数退出，2/3与9796/97已停。9968缓存齐、重载检查失败/0更新；A47/48/50/51见ideas；消融10002、CRN3830s、重构/靶诊断见SOURCE_MAP。
+- 无监督AI：9687/90未来18.376/15.077%未双10、0/90双10；末窗活动43例35零预测。9689/9691诊断见SOURCE_MAP。NODE-CONCENTRATION-RELAXATION-JOINT-001。
+
+## 当前入口与保管
+
+- 模型目录见SOURCE_MAP（11/10删Latent及Pure未用开关）；9379 CPU/94测试及正式两父恢复过，不升级科学结果。
+- 模型与绘图入口见SOURCE_MAP；11/10目录重排及9347核查的原入口说明迁存其2026-11-14末尾索引记录。
+- 正式图NeuralODE/results/plots/{pure_baseline,pure_multi,encoded_kernel,soft_interval}；长窗量化NeuralODE/results/long_horizon/free_window_methods_20261103；无标签物理四试验量化、伴随态初始化及局部流缺陷CSV在同级memory_physics/。11/18 起新绘图交付默认仅短名 PNG，量化数据留服务器运行区或归档。
+- 权重/轨迹参数只在254；索引archive/整理记录/服务器文件索引.csv。六类归档、9733重复副本+49服务器保管材料的去重与旧路径映射见archive/整理记录/重复文件清理.csv及layout_mapping.csv；本机快速绘图运行副本已清理，冻结证据仍在服务器。
+
+- A53闭环1a323e：跨批30个train终帧12.71/14.28%、8/30双过；末窗14.55/13.47%。全600/60/90见SOURCE_MAP。

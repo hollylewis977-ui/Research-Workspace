@@ -11,13 +11,20 @@
     "code/TC_GCN_server/ar_experiments.py",
     "code/FBNO_time_forecast/main.py",
     "slurm/README.md",
-    "code/visualization/generate_visualizations.py"
+    "code/visualization/generate_visualizations.py",
+    "NeuralODE/visualizetions/plot_snapshot_sci.py",
+    "NeuralODE/visualizetions/generate_visualizations.py",
+    "NeuralODE/slurm/visualizetions.sbatch",
+    "NeuralODE/models/surrogates/kernel/forecast_kernel.py",
+    "NeuralODE/slurm/forecast_kernel.sbatch",
+    "NeuralODE/models/Pure_ODE/finetune_horizon.py",
+    "NeuralODE/slurm/finetune_horizon.sbatch"
   ],
   "source_roots": [
     "code/TC_GCN_server",
     "code/FBNO_time_forecast",
     "code/DATASET",
-    "code/NeuralODE",
+    "NeuralODE",
     "code/NeuralODE_Latent",
     "code/visualization"
   ],
