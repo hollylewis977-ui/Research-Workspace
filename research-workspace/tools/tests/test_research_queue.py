@@ -470,7 +470,17 @@ class QueueTests(unittest.TestCase):
 
     def test_background_start_finishes_and_releases_lock(self):
         self.add_task('alpha','slow')
-        self.assertEqual(self.cli('start','--slug','alpha','--max-rounds','1'),0)
+        children = []
+        spawn = queue.subprocess.Popen
+
+        def track_child(*args, **kwargs):
+            child = spawn(*args, **kwargs)
+            children.append(child)
+            self.addCleanup(child.wait, 10)
+            return child
+
+        with patch.object(queue.subprocess, 'Popen', side_effect=track_child):
+            self.assertEqual(self.cli('start','--slug','alpha','--max-rounds','1'),0)
         deadline=time.monotonic()+10
         record=self.root/'control/RUNNER.json'
         while time.monotonic()<deadline:
@@ -481,6 +491,7 @@ class QueueTests(unittest.TestCase):
             runtime.atomic(self.root/'control/STOP',b'stop')
             self.fail('Background runner did not terminate in fixture budget')
         self.assertEqual(self.state()['status'],'completed')
+        self.assertEqual(children[0].wait(timeout=10), 0)
 
 
 
