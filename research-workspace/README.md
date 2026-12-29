@@ -27,6 +27,19 @@ From this folder, inspect the local Novartis queue with `python tools/research_q
 
 Use the [standard batch template](slurm/job.sbatch) to run an authorized project command in a Slurm allocation.
 
+```mermaid
+flowchart TD
+    A["Select an authorized project and prepare job.sbatch"] --> B["Submit over SSH with sbatch and save the job ID"]
+    B --> C["Check the same job with squeue or sacct"]
+    C --> D{"Has the job finished?"}
+    D -->|"Queued or running"| E["Wait and check again later"]
+    E --> C
+    D -->|"Finished"| F["Retrieve the logs and available outputs"]
+    F --> G["Check the exit code and assess the result"]
+    G --> H["Append the outcome, evidence links, and next action to CURRENT_STATE.md"]
+    H --> I["Continue from the recorded next action"]
+```
+
 1. **Prepare the job.** Read the project brief, source map, and last journal entry. Obtain the SSH connection details, remote code and data paths, permitted resources, and expected result files from the project's private configuration. Use the default template or adjust its Slurm options for the approved run.
 2. **Submit and track.** Transfer the script over the configured SSH connection. Submit it with `sbatch --parsable job.sbatch <command> [arguments...]`. For a GPU job, supply the cluster's approved GPU and partition flags to `sbatch`. Save the job ID and check it with `squeue` or `sacct`. A waiting round records the ID so the next round can inspect the same job.
 3. **Collect and continue.** Retrieve the logs and expected outputs after the job finishes. Check the exit code and compare the result with the acceptance criteria. Add the job ID, conclusion, evidence links, and next action to `CURRENT_STATE.md`. Queue workers include those details in the structured result so the host runner can update the journal.
