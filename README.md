@@ -34,30 +34,27 @@ A project can start with just a question and a source map. Add a queue profile w
 - **Resume a study.** Read the final dated entry in the project journal, follow its evidence link, and pick up the next action.
 - **Run experiments.** Link a separate code repository and define commands, data locations, acceptance criteria, and resource limits in project-specific profiles.
 - **Verify and record results.** Check a result against the original task and its evidence. The Novartis profile appends committed results to the project journal and keeps lightweight recovery state.
-- **Develop mathematical arguments.** Record a statement, lemma dependencies, proof draft, and verification ledger. The same workspace supports counterexample checks, exact computation, paper study, and manuscript writing.
+- **Write mathematics.** Read the source material, outline the argument, draft the manuscript, and check the claims, notation, and citations during revision.
 - **Schedule repeated rounds.** Inspect, run, pause, or resume a task through the host queue. The standalone mathematics tools also support the original Linux/macOS workflow.
 
 ## Example projects
 
 | Project | What it demonstrates | Entry point |
 | --- | --- | --- |
-| Mathematics | Finite-tree proof review and exact Hessian calculations, with proof and writing workflows | [Math index](research-workspace/archive/math-framework/README.md) |
+| Mathematical writing | Reading a paper, organizing the argument, drafting in LaTeX, and verifying the revised manuscript | [Writing workflow](#mathematical-writing-workflow) |
 | Novartis | A local, patient-level five-fold survival prediction study with a locked scoring protocol | [Project brief](research-workspace/projects/novartis/problem.md) |
 | Cardiac electrophysiology | Neural ODE surrogate evaluation with an observation window and a held-out forecast horizon | [Project brief](research-workspace/projects/cardiac-ep/problem.md) |
 
-The mathematical example is self-contained. The clinical and cardiac profiles point to separate research repositories and data. This checkout contains their task definitions and fresh journals. Link your own inputs and verify your execution permissions before running those profiles.
+The writing workflow starts from your notes or manuscript. The clinical and cardiac profiles point to separate research repositories and data. This checkout contains their task definitions and fresh journals. Link your own inputs and verify your execution permissions before running those profiles.
 
-## Quick start
+## Mathematical writing workflow
 
-Use Python 3.11 or later. The mathematics launcher follows the original Conda `graphlab` workflow. The queue requires an authenticated Codex CLI for execution. The preview below prints context locally.
+1. **Read the sources.** Gather the paper, accepted results, or research notes. Record the intended reader, working language, and scope of the draft. Use the [paper study guide](research-workspace/.agents/skills/math-paper-study-guide/SKILL.md) to identify definitions, assumptions, and the parts of the argument that matter.
+2. **Outline the argument.** Decide which definitions the reader needs first and which lemmas support the main claims. Arrange the sections in that order. Keep conditional claims tied to their hypotheses.
+3. **Draft the manuscript.** Use the [mathematical writing skill](research-workspace/.agents/skills/math-paper-writing/SKILL.md) to turn the outline and source material into prose or LaTeX. Explain the idea behind each major step where it helps the reader follow the argument.
+4. **Revise and verify.** Check quantifiers, notation, citations, and cross-references against the sources. If the manuscript uses LaTeX, build and inspect the PDF. Record the revised sections and outstanding questions in the project journal.
 
-```console
-conda create -n graphlab python=3.11 -y
-python research-workspace/agents/math/workbench.py example
-python research-workspace/tools/research_queue.py --config research-workspace/environments/math/queue.json packet tree-proof
-```
-
-The example checks 60 cases with exact rational arithmetic and two negative controls. For the proof workflow, read the [finite-tree example](research-workspace/examples/tree-edge-count/README.md). The [host guide](research-workspace/README.md) links to paper study, writing, conjecture tracking, and the original math environment.
+Try this with your own material: “Turn these research notes into a LaTeX introduction and theorem overview. Preserve the assumptions, cite the sources I supplied, and flag any claim that still needs justification.”
 
 ## Start a project
 
@@ -76,11 +73,11 @@ Link an existing research repository, or create a sibling repository named after
 
 ## Record a result someone can check
 
-Keep the journal short enough to scan. Give each entry a date and a run ID or result name. Record the comparison, the exact evaluation conditions, and a link to the underlying evidence. Report the size of a gain or regression on the evaluation that produced it. For a mathematical check, state the covered cases and the remaining proof obligation.
+Keep the journal short enough to scan. Give each entry a date and a run ID or result name. Record the comparison, the exact evaluation conditions, and a link to the underlying evidence. Report the size of a gain or regression on the evaluation that produced it. For a manuscript revision, name the revised section, cite the source you checked, and record any unresolved claim or citation.
 
-A completed entry from the included example could read:
+A manuscript revision entry could read:
 
-> **Exact Hessian calculation.** All 60 rational-arithmetic cases and both negative controls passed. The check covers the tested matrices and parameter values. Next, audit the derivation of the identity for arbitrary dimension. [Run output](results/math/exact-checks.json) · [Reproduction script](research-workspace/examples/math-paper-skills/check_examples.py)
+> **Abstract revision.** Moved the theorem's main assumption into the opening sentence and checked the wording against the original theorem statement. Next, check that the introduction uses the same terminology. [Example revision and source reference](research-workspace/examples/math-paper-skills/01-conditional-abstract.md)
 
 An inconclusive run can still be recorded with its inputs, the observed outcome, and the smallest follow-up that would resolve the question. The journal points to retained evidence, while the evidence files preserve the measurements or derivation themselves.
 
