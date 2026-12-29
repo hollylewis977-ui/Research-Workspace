@@ -138,7 +138,7 @@ To draft a results section, start with a claim in `claim-map.md`, follow its jou
     └── tools/               Project setup, execution, recovery, and checks
 ```
 
-Run outputs belong in the project's artifact directory and can be cited from its journal. This checkout starts with fresh project journals and includes a separate [published results archive](results/README.md) with aggregate benchmark scores and completed Novartis round summaries. Clinical inputs, patient-linked rows, raw worker events, live state, and repository backups stay with their original workspace.
+Run outputs belong in the project's artifact directory and can be cited from its journal. See the [results README](results/README.md) for where to find project settings and run records. Clinical inputs, patient-linked rows, raw worker events, live state, and repository backups stay with their original workspace.
 
 ## Development
 
