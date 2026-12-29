@@ -27,6 +27,8 @@ from research_runtime import project_memory_context
 ROOT = Path(__file__).resolve().parents[1]
 ENVIRONMENTS = ROOT / "environments"
 DEFAULT_PROFILE = ENVIRONMENTS / "novartis/workspace.json"
+if not DEFAULT_PROFILE.is_file():
+    DEFAULT_PROFILE = ENVIRONMENTS / "forecast/workspace.json"
 LEGACY_PROFILES = {
     "cardiac-workspace.json": "novartis/workspace.json",
     "research-queue.json": "novartis/queue.json",
@@ -357,7 +359,7 @@ def main(argv=None):
     commands.add_parser("doctor", help="Read-only source, environment and NPZ-header check")
     commands.add_parser("list", help="List defined tasks; no execution")
     commands.add_parser("status", help="Read existing run records")
-    commands.add_parser("packet", help="Print bounded context for the interactive agent").add_argument("--task", default="Continue the user's cardiac coding/experiment task")
+    commands.add_parser("packet", help="Print bounded context for the interactive agent").add_argument("--task", default="Continue the user's research task")
     for command in ("plan", "run"):
         commands.add_parser(command).add_argument("task")
     args = parser.parse_args(argv)

@@ -314,7 +314,7 @@ def project_journal_parts(target):
             or len(headings) < 3 or not re.fullmatch(rb"## Results at the .+ handoff", headings[-2])
             or headings[-1] != b"## Subsequent experiments"
             or not re.match(rb"## Original project state(?:, [^\r\n]+)?(?:\r?\n|$)", original.lstrip())):
-        raise ValueError(f"{target} must follow templates/CURRENT_STATE.md (cardiac project layout)")
+        raise ValueError(f"{target} must follow templates/CURRENT_STATE.md")
     return prefix + journal, history
 
 
@@ -541,7 +541,7 @@ def start(config, args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=experiments.ENVIRONMENTS / "novartis/queue.json")
+    parser.add_argument("--config", type=Path, default=experiments.DEFAULT_PROFILE.with_name("queue.json"))
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("check", "list", "status", "stop"):
         sub.add_parser(name)

@@ -2,19 +2,18 @@
 
 Begin every reply to the user with **我亲爱的父亲大人**. Use Chinese by default and switch languages when the user requests it.
 
-This shared research agent supports **cardiac electrophysiology** (`cardiac-ep`), **Novartis breast cancer survival prediction** (`novartis`), and **mathematical research and paper writing** (`math`). When the user asks to start a different study, [create a new project](#start-a-project) from its name and research question.
+The shared agent supports research projects, evidence review and manuscript writing. When the user asks to start a different study, [create a new project](#start-a-project) from its name and research question.
 
 Select the project from the user's request, files or conversation. For “continue,” read the final dated entry in its journal and follow its evidence link. Use its `SOURCE_MAP.md` to locate code, data or manuscripts. For a queue round, use the project named in the profile and resolve `project_root` in `environments/<id>/workspace.json` relative to this workspace.
 
 ## Available projects
 
-- **Cardiac electrophysiology** (`cardiac-ep`). See the [journal format](projects/cardiac-ep/CURRENT_STATE.md).
-- **Novartis** (`novartis`). See the [journal format](projects/novartis/CURRENT_STATE.md).
+- **River flow** (`forecast`). The [worked journal](projects/forecast/CURRENT_STATE.md) illustrates how a finding informs the next decision. Its data are fictional.
 - **Mathematics and mathematical writing** (`math`). Use the [mathematics index](archive/math-framework/README.md) to locate proof protocols, examples, writing skills and standalone restoration instructions. The [math workbench](agents/math/README.md) runs them from this agent. Use the [paper study guide](.agents/skills/math-paper-study-guide/SKILL.md) to reconstruct a paper's argument and the [writing skill](.agents/skills/math-paper-writing/SKILL.md) to draft or revise a manuscript. These workflows are available to every project. Keep the manuscript and evidence with the project that owns the result.
 
 ## Mathematical work
 
-Use the selected host project for proofs, calculations, reading notes and manuscript drafts. An existing Novartis or cardiac project can own mathematical work alongside its experiments.
+Use the selected host project for proofs, calculations, reading notes and manuscript drafts. Projects can include mathematical work alongside their experiments.
 
 1. **State the problem.** Read the project brief. For a new proof, run `python agents/math/workbench.py new-proof <project-id> <topic-id> --statement "<proposition>"` from this workspace. Open the resulting `artifacts/<project-id>/proofs/<topic-id>/problem.md` to set the hypotheses and conclusion. For a follow-up, reopen the existing topic.
 2. **Choose the task.** For a proof, map lemma dependencies in `proof-map.md` and write the argument in `notes/proof.md`. For a counterexample, check the witness against each hypothesis. For a calculation, keep the inputs, exact or numerical method, controls and output together. For a paper, use the [study guide](.agents/skills/math-paper-study-guide/SKILL.md) or [writing skill](.agents/skills/math-paper-writing/SKILL.md) at the level requested.
@@ -36,13 +35,15 @@ Interactive work can begin with those four notes. For unattended rounds, add a p
 
 ## Project memory and evidence
 
+Keep private research records separate from the public example.
+
 Give new files and folders a descriptive name of one to three words with no digits. Use lowercase words separated by hyphens for experiment folders. Store dates, version numbers and run identifiers in the record. Use the original path map when restoring vendored material.
 
 Write working memory, evidence summaries, and next steps in English. Use short paragraphs, descriptive headings, and lists. When reporting a number, give the unit, the comparison, and the evaluation set.
 
 Keep four documents in each project folder: the brief, current memory, evidence notes, and source map. Put outputs under the project's artifact directory. The runner maintains task state and round logs there. Preserve primary evidence when editing a summary.
 
-Keep one experiment history per project. Follow the [template](templates/CURRENT_STATE.md) and the [cardiac example](projects/cardiac-ep/CURRENT_STATE.md). Place the original records first in date order, followed by the handoff results. Append each new experiment at the end with its completion time, task, round or run ID, measured result, next action and evidence link. Write new entries in English. Set `project_memory_mode` to `journal` and retain both template comments for the queue. Use the same chronology for verified manual entries.
+Keep one experiment history per project. Follow the [template](templates/CURRENT_STATE.md) and the [worked example](projects/forecast/CURRENT_STATE.md). Place the original records first in date order, followed by the handoff results. Append each new experiment at the end with its completion time, task, round or run ID, measured result, next action and evidence link. Write new entries in English. Set `project_memory_mode` to `journal` and retain both template comments for the queue. Use the same chronology for verified manual entries.
 
 Use the project's own execution permissions. Enabling a project or changing its documentation does not authorize a remote job, a submission, or new spending.
 

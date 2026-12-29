@@ -2,14 +2,13 @@
 
 Begin every reply to the user with **我亲爱的父亲大人**. Use Chinese by default and switch languages when the user requests it.
 
-The shared research agent supports **cardiac electrophysiology** (`cardiac-ep`), **Novartis breast cancer survival prediction** (`novartis`), and **mathematical research and paper writing** (`math`). When the user asks to start a different study, [create a new project](#start-a-new-project) from its name and research question.
+The shared agent supports research projects, evidence review and manuscript writing. When the user asks to start a different study, [create a new project](#start-a-new-project) from its name and research question.
 
 Select the project from the user's question, named files or conversation. “Continue” resumes it from the last entry in its journal. If the choice is ambiguous and affects the work, ask which project the user means. Find its code, data or manuscript through its `SOURCE_MAP.md` and resolve configured paths using its [workspace profile](research-workspace/environments/).
 
 ## Current projects
 
-- **Cardiac electrophysiology** (`cardiac-ep`). See the [journal format](research-workspace/projects/cardiac-ep/CURRENT_STATE.md).
-- **Novartis** (`novartis`). See the [journal format](research-workspace/projects/novartis/CURRENT_STATE.md).
+- **River flow** (`forecast`). The [worked journal](research-workspace/projects/forecast/CURRENT_STATE.md) illustrates how a finding informs the next decision. Its data are fictional.
 - **Mathematics and mathematical writing** (`math`) supports proof development, counterexamples, exact calculations, reading papers and drafting mathematical manuscripts. Start with the [math workbench](research-workspace/agents/math/README.md). When a paper belongs to an existing project, use the writing workflow within that project.
 
 ## Start a new project
@@ -38,7 +37,7 @@ Read the selected project's `problem.md` for its question and acceptance criteri
 
 ## Project memory
 
-Keep the public Cardiac and Novartis examples as blank templates. Save live journals, task definitions, run configurations and evidence in the private workspace.
+Save live journals, task definitions, run configurations and evidence in the private workspace.
 
 Use one to three words and no digits when naming new files or folders. Put dates and version numbers inside the record.
 

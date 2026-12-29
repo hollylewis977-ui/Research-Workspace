@@ -152,15 +152,16 @@ class QueueTests(unittest.TestCase):
         self.assertEqual((self.project/'code/main.py').read_text(),'value = 1\n')
 
     def test_bundled_profiles_preserve_workspace_paths_and_legacy_commands(self):
+        profile = queue.load_config(queue.ROOT/'environments/forecast/queue.json')
+        self.assertEqual(profile['workspace'], queue.ROOT)
+        self.assertEqual(profile['state_dir'], queue.ROOT/'artifacts/forecast/queue')
+        self.assertEqual(queue.discover(profile), [])
         for old, new in [('research-queue.json', 'novartis/queue.json'),
                          ('global-memory-queue.json', 'novartis/one-round.json'),
                          ('cardiac-ep-queue.json', 'cardiac-ep/queue.json')]:
             with self.subTest(profile=new):
-                profile = queue.load_config(queue.ROOT/'environments'/new)
-                self.assertEqual(profile, queue.load_config(queue.ROOT/old))
-                self.assertEqual(profile['workspace'], queue.ROOT)
-                self.assertEqual(profile['state_dir'], queue.ROOT/'artifacts'/new.split('/')[0]/'queue')
-                self.assertEqual(queue.discover(profile), [])
+                self.assertEqual(queue.experiments.profile_path(queue.ROOT/old),
+                                 queue.ROOT/'environments'/new)
 
     def test_launch_budget_preserves_state_for_next_launch(self):
         self.config['max_rounds']=1

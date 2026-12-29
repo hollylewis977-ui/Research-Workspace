@@ -36,7 +36,7 @@ From the repository root, inspect the queue with the following command. The publ
 
 ```console
 cd research-workspace
-python tools/research_queue.py --config environments/novartis/queue.json list
+python tools/research_queue.py --config environments/forecast/queue.json list
 ```
 
 ## How a research round works
@@ -100,7 +100,7 @@ A project can start with just a question and a source map. Add a queue profile w
 
 ## Project journal
 
-The [Cardiac](research-workspace/projects/cardiac-ep/CURRENT_STATE.md) and [Novartis](research-workspace/projects/novartis/CURRENT_STATE.md) examples show the same blank journal format. Copy the [template](research-workspace/templates/CURRENT_STATE.md) into your private project. Start with the question and the initial state, then append one dated entry per round with the finding, evidence and next action.
+The [worked journal](research-workspace/projects/forecast/CURRENT_STATE.md) follows a fictional river forecast through two decisions. The first result looks promising. The second shows why the team kept the original forecast. Each entry links to the evidence and ends with the question for the next round.
 
 ## Run a cluster experiment
 

@@ -4,7 +4,7 @@ This agent runs research rounds and carries the last decision into the next expe
 
 ## Project journals
 
-The [Cardiac](projects/cardiac-ep/CURRENT_STATE.md) and [Novartis](projects/novartis/CURRENT_STATE.md) examples illustrate the [journal format](templates/CURRENT_STATE.md). Keep completed entries and their evidence in a private workspace.
+Read the [worked journal](projects/forecast/CURRENT_STATE.md) to see how two rounds of a fictional study lead to a decision. Keep live entries and their evidence in a private workspace.
 
 ## Check the queue
 

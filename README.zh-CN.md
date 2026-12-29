@@ -40,7 +40,7 @@ python research-workspace/tools/cardiac_workspace.py new-project river-flow --qu
 
 ```console
 cd research-workspace
-python tools/research_queue.py --config environments/novartis/queue.json list
+python tools/research_queue.py --config environments/forecast/queue.json list
 ```
 
 ## 一轮研究怎样进行
@@ -104,7 +104,7 @@ flowchart TD
 
 ## 项目日志
 
-[心脏项目](research-workspace/projects/cardiac-ep/CURRENT_STATE.md)和 [Novartis](research-workspace/projects/novartis/CURRENT_STATE.md) 展示同一份空白日志格式。把[模板](research-workspace/templates/CURRENT_STATE.md)复制到自己的私有项目中，先写研究问题和起始状态，再按日期逐轮追加结论、证据链接和下一步。
+这份[研究日志范例](research-workspace/projects/forecast/CURRENT_STATE.md)用虚构的河流流量预测数据写了两轮完整记录。第一轮误差降低，第二轮却让研究者决定保留原方案。每条记录都附上判断依据，并说明下一轮要回答什么问题。
 
 ## 在集群上运行实验
 

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "project_id": "forecast",
+  "project_memory_mode": "journal",
+  "compact_journal": true,
+  "project_root": ".",
+  "data_dir": "data",
+  "runs_dir": "runs/forecast",
+  "source_roots": [],
+  "entrypoints": [],
+  "tasks": {}
+}

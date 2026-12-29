@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "workspace_config": "workspace.json",
+  "items_dir": "problems/forecast/items",
+  "state_dir": "artifacts/forecast/queue",
+  "runtime_dir": "runs/forecast",
+  "codex_command": [],
+  "max_wall_hours": 1,
+  "max_rounds": 1
+}
