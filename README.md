@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Set a research goal and start the runner. Research Workspace can then investigate it across multiple rounds without a new prompt from you after each result. Codex examines the evidence, decides what to test next, and runs the next experiment. It records what it learned in the project journal and keeps working within the limits you set.
+Research Workspace is a framework for autonomous experimentation with Codex. Researchers define the question, evaluation criteria, and execution limits. Codex then uses the evidence from each round to select, run, and evaluate the next experiment without requiring a new prompt. A persistent project journal links decisions to their supporting evidence so researchers can review the work and resume it across sessions.
 
 [Quick start](#quick-start) · [Research rounds](#how-the-agent-keeps-a-study-moving) · [Conversation prompts](#use-it-in-a-conversation) · [Slurm](#run-a-cluster-experiment) · [Writing](#write-from-verified-results)
 
