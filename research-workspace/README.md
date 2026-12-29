@@ -23,6 +23,14 @@ For a continuing study, read the latest entry in its project journal and follow 
 
 From this folder, inspect the local Novartis queue with `python tools/research_queue.py status`. To inspect the cardiac task list, use `python tools/research_queue.py --config environments/cardiac-ep/queue.json list`. The [task guide](problems/readme.md) explains where a round writes its results.
 
+## Continue after a result
+
+The project journal is the handoff between Codex calls. A worker returns the outcome, evidence links, and next action. After validating the result, the runner appends a dated entry to `projects/<project>/CURRENT_STATE.md`.
+
+When the task remains eligible, the runner builds a fresh packet for Codex. It includes the original task and acceptance criteria, current task state, the source map, and a recent excerpt from the journal. The next worker checks the evidence it needs and turns the recorded next action into another bounded research step. The same sequence applies to local runs and results collected from an authorized Slurm job. For an interactive session, ask the agent to continue from the last verified journal entry.
+
+Read the [full continuation workflow](../README.md#how-the-agent-keeps-a-study-moving) for the diagram and a worked comparison. Use the [task guide](problems/readme.md) to locate task definitions and their evidence.
+
 ## Slurm workflow
 
 Use the [standard batch template](slurm/job.sbatch) to run an authorized project command in a Slurm allocation.
@@ -51,7 +59,7 @@ Use the project's approved remote paths and credentials through private configur
 - [projects](projects/) holds four notes per project: the question, current memory, evidence and source map.
 - [environments](environments/) holds each project's queue and workspace profiles. [problems](problems/) holds its task definitions and acceptance criteria.
 - [agents](agents/) contains research and verification instructions. [templates](templates/) provides document and result formats. [tools](tools/) runs and checks the agent. Experiment code belongs in the repository linked by each project.
-- [artifacts](artifacts/) holds local experiment outputs and round records. `runs/` holds process locks, logs and runtime dependencies.
+- `artifacts/` holds local experiment outputs and round records. The runner creates it when needed. `runs/` holds process locks, logs and runtime dependencies.
 - [Cardiac evidence](evidence/cardiac/README.md) and [Novartis evidence](evidence/novartis/README.md) index the historical supporting material. The [archive](archive/README.md) holds the math framework and its design documents.
 
 GitHub Actions checks the source inventory in [MANIFEST.sha256](MANIFEST.sha256). After changing workspace source files, run `python tools/update_manifest.py write` and then `python tools/update_manifest.py check` from this folder.

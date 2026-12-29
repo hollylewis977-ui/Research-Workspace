@@ -19,6 +19,33 @@ flowchart TD
 
 The brief defines the question and what would count as progress. The source map points to the real code, inputs, and commands. Evidence can be a test log, a prediction file, a derivation, or a counterexample whose assumptions have been checked. Each journal entry should make clear what changed and why the next action follows.
 
+## How the agent keeps a study moving
+
+Once a round ends, the next Codex invocation starts from the project's recorded state. Each round has its own task packet, so the journal and linked evidence carry the study forward across sessions.
+
+```mermaid
+flowchart TD
+    A["Codex returns the result, evidence links, and next action"] --> B{"Does the result pass the runner checks?"}
+    B -->|"Yes"| C["Append the result to CURRENT_STATE.md"]
+    B -->|"No"| D["Keep the attempt for inspection"]
+    C --> E{"Is another round eligible?"}
+    E -->|"Yes"| F["Build a fresh packet from the task, recent journal, and next action"]
+    F --> G["Invoke Codex again"]
+    G --> H["Read the evidence and choose a focused follow-up"]
+    H --> A
+    E -->|"No"| I["Record the completion, blocker, or budget limit"]
+```
+
+1. **Return a result Codex can build on.** The worker saves the primary evidence and returns a structured result. It names the tested change, the comparator or proof obligation, the outcome, and a concrete next action. A negative result should identify the tested route and what it ruled out.
+2. **Commit the decision.** The runner checks the round ID, packet hash, acceptance entries, and referenced evidence files. It then appends the completion time, summary, next action, and result link to `CURRENT_STATE.md`. Accepted evidence and measured outcomes remain separate from claims that still require review.
+3. **Rebuild the context for the next call.** Before another eligible round, the runner reads the fixed task and project brief, source map, claim notes, current task state, and a bounded excerpt of the project journal. The packet points Codex to the underlying evidence when an older run or a specific comparison matters.
+4. **Make the next decision from the evidence.** Codex checks the prior result against the project's original goal. It can reproduce a result, isolate the cause of a regression, revise a hypothesis, or run the next comparison. Keep the evaluation fixed when comparing candidates and record any change of scope explicitly.
+5. **Decide whether to continue.** A `continue` result makes the task eligible for another round within its limits. A `waiting` result records an external dependency, such as a Slurm job ID, and schedules a later check. Completion requires the stated acceptance criteria. A blocker, repeated lack of progress, or an exhausted budget can stop the loop.
+
+**Example.** A fixed 10% blend in the published Novartis runs reached 0.661618 on the same five held-out folds where the reference scored 0.662819. The journal records the weaker result and retains the reference. The next Codex call can use the fold-level evidence to ask a narrower question, such as whether the loss on fold 4 is also visible in validation splits formed only inside its training partition. That question determines the next experiment. [Fold-level example](results/novartis/horizon-scores.json)
+
+The workspace accumulates research memory in files. A new Codex call uses those files as context, with its reasoning grounded in the saved results and their limitations. [Queue instructions](research-workspace/agents/core/queue-core.md)
+
 ## Use it in a conversation
 
 Open the repository with your agent and ask it to read [AGENTS.md](AGENTS.md). Give it the project, the task, and any constraints that affect the result.
