@@ -42,8 +42,6 @@ flowchart TD
 4. **Make the next decision from the evidence.** Codex checks the prior result against the project's original goal. It can reproduce a result, isolate the cause of a regression, revise a hypothesis, or run the next comparison. Keep the evaluation fixed when comparing candidates and record any change of scope explicitly.
 5. **Decide whether to continue.** A `continue` result makes the task eligible for another round within its limits. A `waiting` result records an external dependency, such as a Slurm job ID, and schedules a later check. Completion requires the stated acceptance criteria. A blocker, repeated lack of progress, or an exhausted budget can stop the loop.
 
-**Example.** A fixed 10% blend in the published Novartis runs reached 0.661618 on the same five held-out folds where the reference scored 0.662819. The journal records the weaker result and retains the reference. The next Codex call can use the fold-level evidence to ask a narrower question, such as whether the loss on fold 4 is also visible in validation splits formed only inside its training partition. That question determines the next experiment. [Fold-level example](results/novartis/horizon-scores.json)
-
 The workspace accumulates research memory in files. A new Codex call uses those files as context, with its reasoning grounded in the saved results and their limitations. [Queue instructions](research-workspace/agents/core/queue-core.md)
 
 ## Use it in a conversation
