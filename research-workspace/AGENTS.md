@@ -148,7 +148,7 @@ For multi-step tasks, state a brief plan:
 
 ## Where to write experiment code
 
-For authorized remote compute, follow the [Slurm workflow](slurm/README.md). Use the NeuralODE batch examples to prepare a project script. Track the job ID, retrieve its evidence when it finishes, and carry the next decision into the project journal.
+For authorized remote compute, use the [standard Slurm template](slurm/job.sbatch) and follow the [Slurm workflow](README.md#slurm-workflow). Use the project's private connection settings. Track the job ID, retrieve its evidence, and carry the next decision into the project journal.
 
 Before writing code, open the selected project's source map and locate its research repository. Keep the agent's `tools/` directory for queue management, validation of the workspace and other tools shared across projects.
 

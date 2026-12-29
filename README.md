@@ -73,7 +73,7 @@ Link an existing research repository, or create a sibling repository named after
 
 ## Run a cluster experiment
 
-Use the [Slurm workflow](research-workspace/slurm/README.md) to prepare a batch script, submit it over SSH, and track the job ID. After the job finishes, the agent can collect the result files, compare them against the project's acceptance criteria, and record the next step in the project journal. The workflow includes the original [NeuralODE batch examples](research-workspace/slurm/neuralode/).
+Use the [standard Slurm template](research-workspace/slurm/job.sbatch) for an authorized batch job. The [Slurm workflow](research-workspace/README.md#slurm-workflow) covers SSH submission, job tracking, collecting evidence, and updating the project journal.
 
 ## Record a result someone can check
 
@@ -97,7 +97,7 @@ An inconclusive run can still be recorded with its inputs, the observed outcome,
     ├── examples/            Worked proofs and reproducible calculations
     ├── problems/            Task definitions and acceptance criteria
     ├── projects/            Project briefs, source maps, claims, and journals
-    ├── slurm/               Cluster workflow and NeuralODE batch examples
+    ├── slurm/               Standard Slurm job template
     ├── templates/           Project, proof, and task templates
     └── tools/               Project setup, execution, recovery, and checks
 ```

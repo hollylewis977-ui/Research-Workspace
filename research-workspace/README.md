@@ -21,9 +21,17 @@ For a continuing study, read the latest entry in its project journal and follow 
 
 ## Check the queue
 
-For a connected cluster, follow the [Slurm workflow](slurm/README.md) to write a batch script, submit it over SSH, retrieve results, and continue from the project journal.
-
 From this folder, inspect the local Novartis queue with `python tools/research_queue.py status`. To inspect the cardiac task list, use `python tools/research_queue.py --config environments/cardiac-ep/queue.json list`. The [task guide](problems/readme.md) explains where a round writes its results.
+
+## Slurm workflow
+
+Use the [standard batch template](slurm/job.sbatch) to run an authorized project command in a Slurm allocation.
+
+1. **Prepare the job.** Read the project brief, source map, and last journal entry. Obtain the SSH connection details, remote code and data paths, permitted resources, and expected result files from the project's private configuration. Use the default template or adjust its Slurm options for the approved run.
+2. **Submit and track.** Transfer the script over the configured SSH connection. Submit it with `sbatch --parsable job.sbatch <command> [arguments...]`. For a GPU job, supply the cluster's approved GPU and partition flags to `sbatch`. Save the job ID and check it with `squeue` or `sacct`. A waiting round records the ID so the next round can inspect the same job.
+3. **Collect and continue.** Retrieve the logs and expected outputs after the job finishes. Check the exit code and compare the result with the acceptance criteria. Add the job ID, conclusion, evidence links, and next action to `CURRENT_STATE.md`. Queue workers include those details in the structured result so the host runner can update the journal.
+
+Use the project's approved remote paths and credentials through private configuration. [Slurm submission reference](https://slurm.schedmd.com/sbatch.html) · [Slurm accounting reference](https://slurm.schedmd.com/sacct.html)
 
 ## Where things live
 
