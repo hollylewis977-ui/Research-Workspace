@@ -1,0 +1,24 @@
+{
+  "slug": "personalization",
+  "title": "Identifiability and personalization",
+  "objective": "Define identifiable parameters, observation operators, and separate calibration and validation on data with variation that affects the dynamics.",
+  "scope": "No experiments are authorized for this task until appropriate data exist. See the original task brief for the outstanding prerequisites. The original task file in evidence/cardiac/tasks/personalization.json preserves the detailed constraints and acceptance criteria.",
+  "ready": false,
+  "enabled": false,
+  "priority": 0,
+  "max_rounds": 0,
+  "acceptance": [
+    {
+      "id": "C1",
+      "description": "The researcher confirms the identifiable parameter set and observation operator in the problem brief."
+    },
+    {
+      "id": "C2",
+      "description": "A dataset contains parameter variation that affects dynamics, with generator version, ranges, and sample counts."
+    },
+    {
+      "id": "C3",
+      "description": "Experiments implement the documented separation between calibration and validation."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "tree-proof",
+  "title": "Audit the edge count for finite trees",
+  "workflow": "mathematics",
+  "objective": "Audit the supplied induction proof that every finite nonempty simple tree has one fewer edge than vertices.",
+  "scope": "Use the bundled tree example and local reasoning. Save a stepwise review in the round artifacts. Distinguish the argument for arbitrary size from finite checks.",
+  "ready": true,
+  "enabled": true,
+  "priority": 10,
+  "max_rounds": 3,
+  "acceptance": [
+    {"id": "base", "description": "Verify the one-vertex case and explain where simplicity enters."},
+    {"id": "step", "description": "Check existence of a leaf, connectivity after deletion and the change in edge count."},
+    {"id": "scope", "description": "Check a graph outside the hypotheses and record the review status, reasoning and evidence."}
+  ]
+}

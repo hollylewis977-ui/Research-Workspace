@@ -1,0 +1,17 @@
+{
+  "slug": "emms-075",
+  "title": "Novartis registry risk prediction",
+  "objective": "Improve the mean Harrell C-index on the fixed five patient folds (seed 123) until the unrounded mean exceeds 0.73. Use round 150 as the current comparator. Read only seed 123 from earlier multi-seed results.",
+  "scope": "Run locally with independent implementations, train-fold preprocessing and supervision, and observations available by day 99. Use patient IDs only for alignment. Maintain scientific code in EMMS. Reuse existing entry points; place new benchmark runners in EMMS/scripts/novartis/benchmarks and reusable comparisons in EMMS/results/novartis/benchmarks. Keep round evidence and logs in the assigned queue directory. Do not submit to Kaggle. Write new memory and summaries in English.",
+  "ready": true,
+  "enabled": true,
+  "priority": 0,
+  "max_rounds": 0,
+  "acceptance": [
+    {
+      "id": "C1",
+      "description": "Save the frozen configuration, reproducible entry point, five fold scores and one held-out risk for each of the 1,146 patients. Verify an unrounded mean above 0.73 with EMMS/scripts/novartis/verify_novartis_goal.py using the fixed outcome-stratified seed-123 split."
+    }
+  ],
+  "collect_nested_evidence": true
+}

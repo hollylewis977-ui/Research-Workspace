@@ -1,0 +1,14 @@
+{
+  "slug": "feature-ablation",
+  "title": "Historical clinical feature comparison",
+  "objective": "Evaluate the added value of prior therapy and longitudinal features.",
+  "scope": "Select one recipe on development seeds; freeze it before evaluating the five recheck seeds.",
+  "ready": true,
+  "enabled": true,
+  "acceptance": [
+    {
+      "id": "E1",
+      "description": "Save development comparisons, frozen recipe, patient predictions and recheck scores."
+    }
+  ]
+}

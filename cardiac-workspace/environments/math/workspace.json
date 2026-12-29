@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project_root": ".",
+  "source_repository": ".",
+  "project_id": "math",
+  "workflow": "mathematics",
+  "project_memory_mode": "journal",
+  "runs_dir": "artifacts/math/experiments",
+  "data_dir": ".",
+  "source_roots": ["agents/math", "examples/math-paper-skills"],
+  "entrypoints": ["agents/math/workbench.py", "examples/math-paper-skills/check_examples.py"],
+  "tasks": {
+    "exact-check": {
+      "description": "Evaluate the bundled Hessian identities and controls using exact rational arithmetic.",
+      "cwd": ".",
+      "argv": ["{python}", "-B", "-X", "utf8", "agents/math/workbench.py", "example"],
+      "timeout_seconds": 60,
+      "requires_data": false
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Use the comparator and metric named in the project brief. Report aggregate and paired results, investigate unstable cases, and distinguish validation performance from performance on independent data.

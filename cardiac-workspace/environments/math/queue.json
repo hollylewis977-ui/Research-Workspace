@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "workspace_config": "workspace.json",
+  "items_dir": "problems/math/items",
+  "state_dir": "artifacts/math/queue",
+  "runtime_dir": "runs/math-queue"
+}

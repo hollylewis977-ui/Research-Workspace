@@ -14,6 +14,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: cardiac-workspace
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

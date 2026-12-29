@@ -1,0 +1,32 @@
+{
+  "slug": "neural-ode-full500",
+  "title": "Nine neural ODE configurations",
+  "objective": "Audit the six baseline, multi and hard configurations with their scratch variants and the three pure ODE branches. Each has 500 epochs of 200 updates on one GPU. Collect the 60-case validation results, plots and timing and compare with seven AR models and round four.",
+  "scope": "Use results/neural_ode_full500/session_20261009_recovery/ and verify frozen hashes against session_20261008. Inspect Slurm jobs 7184 through 7187. Leave jobs 7175 through 7177 and their dependencies untouched. Use code/NeuralODE_Experiments/ and preserve the protected NeuralODE, NeuralODE_GlobalMemory, NeuralODE_Pure and TC_GCN_server trees, weights and data. Put new results in separate recovery-session subdirectories. All project commands run in a Slurm allocation on server 254. On the local machine and login node, only file operations, transfers and authorized job management are permitted. Use the original server project and /opt/miniconda3/bin/python. The training allowance is 100,000 updates in each of nine groups. Record failed groups without rerunning unless separately authorized. Preserve full-file 20/2/3 splits, input through 500 ms, V/Ca outputs every 2 ms to 1000 ms, training targets through 1000 ms and selection on 502 to 1000 ms. AR uses supervision and selection through 500 ms. Disclose prior test exposure and the limits of synthetic data. Compare field, event and visual evidence. Do not launch nested queues or copy credentials. The historical contract and exact paths are retained in evidence/cardiac/tasks/full500.json. Its project-specific authorizations, budget and acceptance gates still apply.",
+  "ready": true,
+  "enabled": true,
+  "priority": 20,
+  "max_rounds": 0,
+  "acceptance": [
+    {
+      "id": "C1",
+      "description": "Verify final job states 7184 through 7187 and frozen recovery hashes. Document 100,000 updates or a specific failure for every group; preserve jobs 7176 and 7177."
+    },
+    {
+      "id": "C2",
+      "description": "Collect full and late field errors, wavefront error, activation/decline F1, active-region Dice, contour distance and PNGs for each best checkpoint on 60 validation cases. Report epoch, updates, runtime and model size."
+    },
+    {
+      "id": "C3",
+      "description": "Benchmark trained checkpoints on three cases, two warm-ups and five repeats, with CUDA synchronization and peak memory. Time encoding, integration and total latency without I/O. Record deterministic checks separately from timing and the earlier untrained 7175 preview."
+    },
+    {
+      "id": "C4",
+      "description": "Pair results with results/ar/audit_20261008/summary.json and round four. Document training and validation-window differences, prior test exposure, and improvements and regressions from pretraining, memory and hard constraints."
+    },
+    {
+      "id": "C5",
+      "description": "Deliver commands, configuration, seeds, splits, hashes, resource use, raw metrics and PNG paths. Separate successful execution from prediction quality. Failed groups, exhausted budgets or missing permissions leave the study incomplete."
+    }
+  ]
+}

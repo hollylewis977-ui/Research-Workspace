@@ -1,0 +1,15 @@
+{
+  "slug": "temporal-ablation",
+  "title": "Historical follow-up window comparison",
+  "objective": "Evaluate the contribution of early and late observations to registry risk ranking. The original target was 0.72.",
+  "scope": "Historical nine-seed protocol for 1,146 patients. Fixed 90/10 blend, day-99 cutoff.",
+  "ready": true,
+  "enabled": true,
+  "max_rounds": 0,
+  "acceptance": [
+    {
+      "id": "E1",
+      "description": "Reproduce the frozen patient predictions, paired differences on 45 folds and both mean scores."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "project_root": "..",
+  "data_dir": "data",
+  "runs_dir": "runs",
+  "threads": 1,
+  "entrypoints": [
+    "EMMS/scripts/run_novartis_rank.py",
+    "EMMS/scripts/novartis/novartis_round.py"
+  ],
+  "source_roots": [
+    "EMMS/scripts",
+    "EMMS/models"
+  ],
+  "expected_data": {
+    "train_patients": 1146,
+    "events": 606
+  },
+  "tasks": {
+    "temporal-ablation": {
+      "description": "Historical comparison of early and late observation windows across nine registry splits.",
+      "cwd": "cardiac-workspace",
+      "argv": [
+        "{python}",
+        "../EMMS/scripts/novartis/novartis_round.py",
+        "{run_dir}/artifacts"
+      ],
+      "requires_data": true,
+      "dependencies": [
+        "torch",
+        "pandas",
+        "numpy",
+        "scipy",
+        "sklearn",
+        "lifelines"
+      ],
+      "timeout_seconds": 1200
+    }
+  },
+  "project_id": "novartis",
+  "source_repository": "EMMS",
+  "project_memory_mode": "journal",
+  "compact_journal": true
+}

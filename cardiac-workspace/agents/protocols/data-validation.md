@@ -1,0 +1,1 @@
+Check identifiers, observation boundaries, missingness, and split membership against the project's protocol. Fit transformations on the training partition and keep evaluation records aligned with their inputs.

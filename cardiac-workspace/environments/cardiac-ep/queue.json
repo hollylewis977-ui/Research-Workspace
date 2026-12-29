@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "workspace_config": "workspace.json",
+  "items_dir": "problems/cardiac-research/items",
+  "state_dir": "artifacts/cardiac-ep/queue",
+  "runtime_dir": "runs/cardiac-ep-queue",
+  "codex_command": [],
+  "max_rounds": 1,
+  "max_wall_hours": 1
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ar-pca",
+  "title": "Autoregressive forecasts and PCA memory",
+  "objective": "Audit full free-running forecasts and ablations, then evaluate the prepared PCA memory controls.",
+  "scope": "Inspect active jobs and source changes first. Use bounded local work only where authorized. Preserve frozen source, data, and bases. Check existing permission before remote scheduling, cancellation, or submission. Preserve completed jobs and disclose any prior use of test diagnostics. The original task file in evidence/cardiac/tasks/ar-pca.json preserves the detailed constraints and acceptance criteria.",
+  "ready": true,
+  "enabled": false,
+  "priority": 10,
+  "max_rounds": 0,
+  "acceptance": [
+    {
+      "id": "C1",
+      "description": "Document reproducible paired evaluations of the autoregressive ablations and references, including versions, metrics, and limits of oracle diagnostics."
+    },
+    {
+      "id": "C2",
+      "description": "Implement a supported change or reject the hypothesis using test records and original results from an authorized experiment."
+    },
+    {
+      "id": "C3",
+      "description": "Compare PCA-GRU and PCA-MLP controls under the same authorized protocol and identify limits on personalization."
+    }
+  ]
+}

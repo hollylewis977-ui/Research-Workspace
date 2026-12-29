@@ -1,0 +1,35 @@
+[
+  {
+    "run": "hessian-baseline",
+    "started_at": "2026-12-29T05:27:43.587091+00:00",
+    "finished_at": "2026-12-29T05:27:43.889909+00:00",
+    "status": "completed",
+    "exit_code": 0,
+    "output": "Examples passed: links, source metadata, 60 exact Hessian cases, worked 2D matrix, and missing-mixed-term/flat-direction controls. Finite computations do not certify the source papers."
+  },
+  {
+    "run": "hessian-graphlab",
+    "started_at": "2026-12-29T06:18:28.546272+00:00",
+    "finished_at": "2026-12-29T06:18:30.710253+00:00",
+    "status": "completed",
+    "exit_code": 0,
+    "runtime": "graphlab 3.11.18",
+    "output": "Examples passed: links, source metadata, 60 exact Hessian cases, worked 2D matrix, and missing-mixed-term/flat-direction controls. Finite computations do not certify the source papers."
+  },
+  {
+    "run": "hessian-relocation",
+    "started_at": "2026-12-29T05:57:20.877580+00:00",
+    "finished_at": "2026-12-29T05:57:21.098294+00:00",
+    "status": "completed",
+    "exit_code": 0,
+    "output": "Examples passed: links, source metadata, 60 exact Hessian cases, worked 2D matrix, and missing-mixed-term/flat-direction controls. Finite computations do not certify the source papers."
+  },
+  {
+    "run": "hessian-repeat",
+    "started_at": "2026-12-29T05:28:58.135685+00:00",
+    "finished_at": "2026-12-29T05:28:58.376927+00:00",
+    "status": "completed",
+    "exit_code": 0,
+    "output": "Examples passed: links, source metadata, 60 exact Hessian cases, worked 2D matrix, and missing-mixed-term/flat-direction controls. Finite computations do not certify the source papers."
+  }
+]
