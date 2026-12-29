@@ -71,6 +71,10 @@ This creates four notes under `research-workspace/projects/river-flow/`.
 
 Link an existing research repository, or create a sibling repository named after the project when starting from scratch. Put training and evaluation entry points under `scripts/`, model implementations under `models/`, experiment settings under `configs/`, tests under `tests/`, and reusable results under `results/`. Add a workspace and queue profile when the project needs automated rounds. [Host agent instructions](research-workspace/AGENTS.md#start-a-project)
 
+## Run a cluster experiment
+
+Use the [Slurm workflow](research-workspace/slurm/README.md) to prepare a batch script, submit it over SSH, and track the job ID. After the job finishes, the agent can collect the result files, compare them against the project's acceptance criteria, and record the next step in the project journal. The workflow includes the original [NeuralODE batch examples](research-workspace/slurm/neuralode/).
+
 ## Record a result someone can check
 
 Keep the journal short enough to scan. Give each entry a date and a run ID or result name. Record the comparison, the exact evaluation conditions, and a link to the underlying evidence. Report the size of a gain or regression on the evaluation that produced it. For a manuscript revision, name the revised section, cite the source you checked, and record any unresolved claim or citation.
@@ -93,6 +97,7 @@ An inconclusive run can still be recorded with its inputs, the observed outcome,
     ├── examples/            Worked proofs and reproducible calculations
     ├── problems/            Task definitions and acceptance criteria
     ├── projects/            Project briefs, source maps, claims, and journals
+    ├── slurm/               Cluster workflow and NeuralODE batch examples
     ├── templates/           Project, proof, and task templates
     └── tools/               Project setup, execution, recovery, and checks
 ```

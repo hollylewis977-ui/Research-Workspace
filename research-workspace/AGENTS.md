@@ -148,6 +148,8 @@ For multi-step tasks, state a brief plan:
 
 ## Where to write experiment code
 
+For authorized remote compute, follow the [Slurm workflow](slurm/README.md). Use the NeuralODE batch examples to prepare a project script. Track the job ID, retrieve its evidence when it finishes, and carry the next decision into the project journal.
+
 Before writing code, open the selected project's source map and locate its research repository. Keep the agent's `tools/` directory for queue management, validation of the workspace and other tools shared across projects.
 
 Use the research repository's existing [NeuralODE layout](https://github.com/hollylewis977-ui/NeuralODE). Keep training and evaluation entry points in `scripts/`, model implementations in `models/<family>/`, parameter sets and data-loading settings in `configs/`, and regression checks in `tests/`. Use `slurm/` for an authorized cluster job and the repository's visualization directory for plotting code when needed. Read data from the location in the source map.

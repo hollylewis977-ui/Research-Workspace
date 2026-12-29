@@ -21,6 +21,8 @@ For a continuing study, read the latest entry in its project journal and follow 
 
 ## Check the queue
 
+For a connected cluster, follow the [Slurm workflow](slurm/README.md) to write a batch script, submit it over SSH, retrieve results, and continue from the project journal.
+
 From this folder, inspect the local Novartis queue with `python tools/research_queue.py status`. To inspect the cardiac task list, use `python tools/research_queue.py --config environments/cardiac-ep/queue.json list`. The [task guide](problems/readme.md) explains where a round writes its results.
 
 ## Where things live
