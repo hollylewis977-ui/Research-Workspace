@@ -1,6 +1,43 @@
 # Research Workspace
 
+**English** · [简体中文](README.zh-CN.md)
+
 Research Workspace is a file-based research agent for projects that span more than one conversation or experiment. It keeps the research question, code location, evaluation rules, evidence, and next decision together. Use it interactively with an agent or run bounded research rounds with the Codex CLI.
+
+[Quick start](#quick-start) · [Research rounds](#how-the-agent-keeps-a-study-moving) · [Conversation prompts](#use-it-in-a-conversation) · [Slurm](#run-a-cluster-experiment) · [Writing](#write-from-verified-results)
+
+## Quick start
+
+Clone the workspace and open the repository root in your coding agent. The project setup command uses Python. Automated research rounds also require an authenticated Codex CLI and the dependencies of the research project you intend to run.
+
+```console
+git clone https://github.com/hollylewis977-ui/Research-Workspace.git
+cd Research-Workspace
+```
+
+### Start a project
+
+```console
+python research-workspace/tools/cardiac_workspace.py new-project river-flow --question "Which method best predicts next-day river flow?"
+```
+
+This creates four notes under `research-workspace/projects/river-flow/`.
+
+- `problem.md` states the question, scope, and acceptance criteria.
+- `SOURCE_MAP.md` points to code, inputs, configuration, and reproduction commands.
+- `claim-map.md` states what the evidence supports and what remains open.
+- `CURRENT_STATE.md` records completed work and the next action in date order.
+
+Link an existing research repository, or create a sibling repository named after the project when starting from scratch. Put training and evaluation entry points under `scripts/`, model implementations under `models/`, experiment settings under `configs/`, tests under `tests/`, and reusable results under `results/`. Add a workspace and queue profile when the project needs automated rounds. [Host agent instructions](research-workspace/AGENTS.md#start-a-project)
+
+### Inspect a queue
+
+From the repository root, list the tasks in the bundled Novartis profile. This command shows the registered task IDs and their states without starting an experiment.
+
+```console
+cd research-workspace
+python tools/research_queue.py --config environments/novartis/queue.json list
+```
 
 ## How a research round works
 
@@ -70,21 +107,6 @@ A project can start with just a question and a source map. Add a queue profile w
 
 The clinical and cardiac profiles point to separate research repositories and data. This checkout contains their task definitions and fresh journals. Link your own inputs and verify your execution permissions before running those profiles.
 
-## Start a project
-
-```console
-python research-workspace/tools/cardiac_workspace.py new-project river-flow --question "Which method best predicts next-day river flow?"
-```
-
-This creates four notes under `research-workspace/projects/river-flow/`.
-
-- `problem.md` states the question, scope, and acceptance criteria.
-- `SOURCE_MAP.md` points to code, inputs, configuration, and reproduction commands.
-- `claim-map.md` states what the evidence supports and what remains open.
-- `CURRENT_STATE.md` records completed work and the next action in date order.
-
-Link an existing research repository, or create a sibling repository named after the project when starting from scratch. Put training and evaluation entry points under `scripts/`, model implementations under `models/`, experiment settings under `configs/`, tests under `tests/`, and reusable results under `results/`. Add a workspace and queue profile when the project needs automated rounds. [Host agent instructions](research-workspace/AGENTS.md#start-a-project)
-
 ## Run a cluster experiment
 
 Use the [standard Slurm template](research-workspace/slurm/job.sbatch) for an authorized batch job. The [Slurm workflow](research-workspace/README.md#slurm-workflow) covers SSH submission, job tracking, collecting evidence, and updating the project journal.
@@ -94,6 +116,10 @@ Use the [standard Slurm template](research-workspace/slurm/job.sbatch) for an au
 Keep the journal short enough to scan. Give each entry a date and a run ID or result name. Record the comparison, the exact evaluation conditions, and a link to the underlying evidence. Report the size of a gain or regression on the evaluation that produced it.
 
 An inconclusive run can still be recorded with its inputs, the observed outcome, and the smallest follow-up that would resolve the question. The journal points to retained evidence, while the evidence files preserve the measurements or derivation themselves.
+
+## Write from verified results
+
+To draft a results section, start with a claim in `claim-map.md`, follow its journal entry to the saved measurements, and check the comparator and evaluation conditions. Cite the evidence alongside the claim. Label exploratory findings and explain how the study design limits the conclusion. [Writing guide](research-workspace/agents/instructions/paper-writing.md)
 
 ## Repository layout
 
