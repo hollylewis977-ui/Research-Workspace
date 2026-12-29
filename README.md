@@ -2,6 +2,33 @@
 
 Research Workspace is a file-based research agent for projects that span more than one conversation or experiment. It keeps the research question, code location, evaluation rules, evidence, and next decision together. Use it interactively with an agent or run bounded research rounds with the Codex CLI.
 
+## How a research round works
+
+```mermaid
+flowchart TD
+    A["Start with a question or reopen a project"] --> B["Read the project brief, source map, and latest journal entry"]
+    B --> C{"How should the task run?"}
+    C -->|"Interactive"| D["Work through the task in the current session"]
+    C -->|"Automated"| E["Run a bounded Codex round from a task profile"]
+    D --> F["Save the result and its evidence"]
+    E --> F
+    F --> G["Compare the result with the acceptance criteria"]
+    G --> H["Append the outcome, evidence link, and next action"]
+    H -->|"Continue the study"| B
+```
+
+The brief defines the question and what would count as progress. The source map points to the real code, inputs, and commands. Evidence can be a test log, a prediction file, a derivation, or a counterexample whose assumptions have been checked. Each journal entry should make clear what changed and why the next action follows.
+
+## Use it in a conversation
+
+Open the repository with your agent and ask it to read [AGENTS.md](AGENTS.md). Give it the project, the task, and any constraints that affect the result.
+
+- “Create a river-flow project to compare two next-day forecasting methods. Use mean absolute error on a held-out month.”
+- “Review the latest river-flow result. Check the split, compare it with the baseline, and link the evidence.”
+- “Continue river-flow from the last journal entry. Run the next comparison on the same split.”
+
+A project can start with just a question and a source map. Add a queue profile when you want it to run bounded rounds outside the interactive session.
+
 ## What it does
 
 - **Resume a study.** Read the final dated entry in the project journal, follow its evidence link, and pick up the next action.
@@ -46,6 +73,16 @@ This creates four notes under `research-workspace/projects/river-flow/`.
 - `CURRENT_STATE.md` records completed work and the next action in date order.
 
 Link an existing research repository, or create a sibling repository named after the project when starting from scratch. Put training and evaluation entry points under `scripts/`, model implementations under `models/`, experiment settings under `configs/`, tests under `tests/`, and reusable results under `results/`. Add a workspace and queue profile when the project needs automated rounds. [Host agent instructions](research-workspace/AGENTS.md#start-a-project)
+
+## Record a result someone can check
+
+Keep the journal short enough to scan. Give each entry a date and a run ID or result name. Record the comparison, the exact evaluation conditions, and a link to the underlying evidence. Report the size of a gain or regression on the evaluation that produced it. For a mathematical check, state the covered cases and the remaining proof obligation.
+
+A completed entry from the included example could read:
+
+> **Exact Hessian calculation.** All 60 rational-arithmetic cases and both negative controls passed. The check covers the tested matrices and parameter values. Next, audit the derivation of the identity for arbitrary dimension. [Run output](results/math/exact-checks.json) · [Reproduction script](research-workspace/examples/math-paper-skills/check_examples.py)
+
+An inconclusive run can still be recorded with its inputs, the observed outcome, and the smallest follow-up that would resolve the question. The journal points to retained evidence, while the evidence files preserve the measurements or derivation themselves.
 
 ## Repository layout
 
