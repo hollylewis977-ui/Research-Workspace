@@ -17,7 +17,7 @@ flowchart TD
     H -->|"Continue the study"| B
 ```
 
-The brief defines the question and what would count as progress. The source map points to the real code, inputs, and commands. Evidence can be a test log, a prediction file, a derivation, or a counterexample whose assumptions have been checked. Each journal entry should make clear what changed and why the next action follows.
+The brief defines the question and what would count as progress. The source map points to the real code, inputs, and commands. Evidence can be a test log, a prediction file, or another artifact that supports the reported result. Each journal entry should make clear what changed and why the next action follows.
 
 ## How the agent keeps a study moving
 
@@ -36,7 +36,7 @@ flowchart TD
     E -->|"No"| I["Record the completion, blocker, or budget limit"]
 ```
 
-1. **Return a result Codex can build on.** The worker saves the primary evidence and returns a structured result. It names the tested change, the comparator or proof obligation, the outcome, and a concrete next action. A negative result should identify the tested route and what it ruled out.
+1. **Return a result Codex can build on.** The worker saves the primary evidence and returns a structured result. It names the tested change, the comparator or acceptance criterion, the outcome, and a concrete next action. A negative result should identify the tested route and what it ruled out.
 2. **Commit the decision.** The runner checks the round ID, packet hash, acceptance entries, and referenced evidence files. It then appends the completion time, summary, next action, and result link to `CURRENT_STATE.md`. Accepted evidence and measured outcomes remain separate from claims that still require review.
 3. **Rebuild the context for the next call.** Before another eligible round, the runner reads the fixed task and project brief, source map, claim notes, current task state, and a bounded excerpt of the project journal. The packet points Codex to the underlying evidence when an older run or a specific comparison matters.
 4. **Make the next decision from the evidence.** Codex checks the prior result against the project's original goal. It can reproduce a result, isolate the cause of a regression, revise a hypothesis, or run the next comparison. Keep the evaluation fixed when comparing candidates and record any change of scope explicitly.
@@ -59,27 +59,16 @@ A project can start with just a question and a source map. Add a queue profile w
 - **Resume a study.** Read the final dated entry in the project journal, follow its evidence link, and pick up the next action.
 - **Run experiments.** Link a separate code repository and define commands, data locations, acceptance criteria, and resource limits in project-specific profiles.
 - **Verify and record results.** Check a result against the original task and its evidence. The Novartis profile appends committed results to the project journal and keeps lightweight recovery state.
-- **Write mathematics.** Read the source material, outline the argument, draft the manuscript, and check the claims, notation, and citations during revision.
-- **Schedule repeated rounds.** Inspect, run, pause, or resume a task through the host queue. The standalone mathematics tools also support the original Linux/macOS workflow.
+- **Schedule repeated rounds.** Inspect, run, pause, or resume a task through the host queue.
 
 ## Example projects
 
 | Project | What it demonstrates | Entry point |
 | --- | --- | --- |
-| Mathematical writing | Reading a paper, organizing the argument, drafting in LaTeX, and verifying the revised manuscript | [Writing workflow](#mathematical-writing-workflow) |
 | Novartis | A local, patient-level five-fold survival prediction study with a locked scoring protocol | [Project brief](research-workspace/projects/novartis/problem.md) |
 | Cardiac electrophysiology | Neural ODE surrogate evaluation with an observation window and a held-out forecast horizon | [Project brief](research-workspace/projects/cardiac-ep/problem.md) |
 
-The writing workflow starts from your notes or manuscript. The clinical and cardiac profiles point to separate research repositories and data. This checkout contains their task definitions and fresh journals. Link your own inputs and verify your execution permissions before running those profiles.
-
-## Mathematical writing workflow
-
-1. **Read the sources.** Gather the paper, accepted results, or research notes. Record the intended reader, working language, and scope of the draft. Use the [paper study guide](research-workspace/.agents/skills/math-paper-study-guide/SKILL.md) to identify definitions, assumptions, and the parts of the argument that matter.
-2. **Outline the argument.** Decide which definitions the reader needs first and which lemmas support the main claims. Arrange the sections in that order. Keep conditional claims tied to their hypotheses.
-3. **Draft the manuscript.** Use the [mathematical writing skill](research-workspace/.agents/skills/math-paper-writing/SKILL.md) to turn the outline and source material into prose or LaTeX. Explain the idea behind each major step where it helps the reader follow the argument.
-4. **Revise and verify.** Check quantifiers, notation, citations, and cross-references against the sources. If the manuscript uses LaTeX, build and inspect the PDF. Record the revised sections and outstanding questions in the project journal.
-
-Try this with your own material: “Turn these research notes into a LaTeX introduction and theorem overview. Preserve the assumptions, cite the sources I supplied, and flag any claim that still needs justification.”
+The clinical and cardiac profiles point to separate research repositories and data. This checkout contains their task definitions and fresh journals. Link your own inputs and verify your execution permissions before running those profiles.
 
 ## Start a project
 
@@ -102,11 +91,7 @@ Use the [standard Slurm template](research-workspace/slurm/job.sbatch) for an au
 
 ## Record a result someone can check
 
-Keep the journal short enough to scan. Give each entry a date and a run ID or result name. Record the comparison, the exact evaluation conditions, and a link to the underlying evidence. Report the size of a gain or regression on the evaluation that produced it. For a manuscript revision, name the revised section, cite the source you checked, and record any unresolved claim or citation.
-
-A manuscript revision entry could read:
-
-> **Abstract revision.** Moved the theorem's main assumption into the opening sentence and checked the wording against the original theorem statement. Next, check that the introduction uses the same terminology. [Example revision and source reference](research-workspace/examples/math-paper-skills/01-conditional-abstract.md)
+Keep the journal short enough to scan. Give each entry a date and a run ID or result name. Record the comparison, the exact evaluation conditions, and a link to the underlying evidence. Report the size of a gain or regression on the evaluation that produced it.
 
 An inconclusive run can still be recorded with its inputs, the observed outcome, and the smallest follow-up that would resolve the question. The journal points to retained evidence, while the evidence files preserve the measurements or derivation themselves.
 
@@ -117,19 +102,19 @@ An inconclusive run can still be recorded with its inputs, the observed outcome,
 ├── AGENTS.md                Entry point and project routing
 ├── CODEX.md                 Researcher's development preferences
 └── research-workspace/
-    ├── agents/              Research, mathematical, and verification protocols
+    ├── agents/              Research and verification protocols
     ├── environments/        Workspace and queue profiles
-    ├── examples/            Worked proofs and reproducible calculations
+    ├── examples/            Worked examples
     ├── problems/            Task definitions and acceptance criteria
     ├── projects/            Project briefs, source maps, claims, and journals
     ├── slurm/               Standard Slurm job template
-    ├── templates/           Project, proof, and task templates
+    ├── templates/           Project and task templates
     └── tools/               Project setup, execution, recovery, and checks
 ```
 
-Run outputs belong in the project's artifact directory and can be cited from its journal. This checkout starts with fresh project journals and includes a separate [published results archive](results/README.md) with aggregate benchmark scores, completed Novartis round summaries, and mathematics run records. Clinical inputs, patient-linked rows, raw worker events, live state, and repository backups stay with their original workspace.
+Run outputs belong in the project's artifact directory and can be cited from its journal. This checkout starts with fresh project journals and includes a separate [published results archive](results/README.md) with aggregate benchmark scores and completed Novartis round summaries. Clinical inputs, patient-linked rows, raw worker events, live state, and repository backups stay with their original workspace.
 
-## Development and provenance
+## Development
 
 The repository checks its source manifest and runs the host test suite on Windows and Linux.
 
@@ -139,4 +124,8 @@ python tools/update_manifest.py check
 python -m unittest discover -s tools/tests
 ```
 
-The mathematical modules preserve the original [graph-geometry-research-workspace](https://github.com/coker412/graph-geometry-research-workspace) files in the host layout, with a command to restore their standalone structure. Run `python agents/math/workbench.py verify` to check the installed modules. Original licenses are included. [License](LICENSE)
+## Optional tools and license
+
+Mathematical research and manuscript writing tools are also available. [Tool index](research-workspace/archive/math-framework/README.md)
+
+Research Workspace is distributed under the MIT license. Upstream notices are included with the bundled components. [License](LICENSE)
