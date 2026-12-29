@@ -8,8 +8,8 @@ Select the project from the user's question, named files or conversation. “Con
 
 ## Current projects
 
-- **Cardiac electrophysiology** (`cardiac-ep`) studies voltage and calcium forecasts with neural ODEs. For a request about a cardiac run, check its observation window and the execution permissions in its [project brief](research-workspace/projects/cardiac-ep/problem.md) and [task guide](research-workspace/problems/cardiac-research/README.md).
-- **Novartis breast cancer survival prediction** (`novartis`) uses EMMS and clinical registry data to rank progression risk. For a model comparison, use the patient split and scoring rule in the [Novartis brief](research-workspace/projects/novartis/problem.md).
+- **Cardiac electrophysiology** (`cardiac-ep`). See the [journal format](research-workspace/projects/cardiac-ep/CURRENT_STATE.md).
+- **Novartis** (`novartis`). See the [journal format](research-workspace/projects/novartis/CURRENT_STATE.md).
 - **Mathematics and mathematical writing** (`math`) supports proof development, counterexamples, exact calculations, reading papers and drafting mathematical manuscripts. Start with the [math workbench](research-workspace/agents/math/README.md). When a paper belongs to an existing project, use the writing workflow within that project.
 
 ## Start a new project
@@ -32,11 +32,13 @@ Read the selected project's `problem.md` for its question and acceptance criteri
 
 - **Explain or interpret.** Answer the question directly. For a project result, open the cited score file, proof or run record and explain what it establishes.
 - **Run or improve an experiment.** Identify the comparator, make one testable change and evaluate it under the project's stated conditions. Use the [computation protocol](research-workspace/agents/protocols/computation.md).
-- **Check a proof or find a counterexample.** Use the host's [mathematical workflow](research-workspace/AGENTS.md#mathematical-work) to connect the problem statement, proof map, draft and verification ledger in the selected project. For a worked example, follow the [mathematics reading order](research-workspace/README.md#work-on-mathematics).
+- **Check a proof or find a counterexample.** Use the host's [mathematical workflow](research-workspace/AGENTS.md#mathematical-work) to connect the problem statement, proof map, draft and verification ledger in the selected project. For a worked example, follow the [mathematics reading order](research-workspace/README.md#optional-tools).
 - **Review evidence or write up results.** Trace the claim to its source and state the scope of verification. Use the [claim audit](research-workspace/agents/protocols/claim-audit.md) or the [writing guide](research-workspace/agents/instructions/paper-writing.md) as appropriate.
 - **Continue a research queue.** Select the project's queue profile, check its live status and read the latest committed result. For an ongoing research request, resume the authorized task if its runner is inactive. For a status question, report the active round and the last completed result.
 
 ## Project memory
+
+Keep the public Cardiac and Novartis examples as blank templates. Save live journals, task definitions, run configurations and evidence in the private workspace.
 
 Use one to three words and no digits when naming new files or folders. Put dates and version numbers inside the record.
 

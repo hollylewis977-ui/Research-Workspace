@@ -1,19 +1,29 @@
 # {Project} experiment history
 
-State the research question, evaluation setting and evidence location.
+[State the project question in one sentence.]
 
 <!-- preserved handoff -->
 
 ## Original project state
 
-Record the starting question and baseline. Keep earlier dated records here in chronological order when importing an existing project.
+[Describe the starting point and the criterion for success.]
 
 ## Results at the {month} handoff
 
-Summarize the measured outcomes, evaluation sets and limitations. Link to their evidence.
+[Summarize what has been verified and what remains open.]
 
 ## Subsequent experiments
 
-Append each completed experiment at the end. Give its date, task, round or run ID, result, next action and evidence link.
+Append one entry per completed round, oldest first. Use this format in your private journal.
+
+```text
+### [Date] · [Task] · [Run ID]
+
+[Summarize the finding, the decision it supports and any limitation.]
+
+Next action — [What question should the next round resolve?]
+
+[Experiment record](relative-path-to-evidence)
+```
 
 <!-- committed experiments -->

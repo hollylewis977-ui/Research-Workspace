@@ -32,7 +32,7 @@ Link an existing research repository, or create a sibling repository named after
 
 ### Inspect a queue
 
-From the repository root, list the tasks in the bundled Novartis profile. This command shows the registered task IDs and their states without starting an experiment.
+From the repository root, inspect the queue with the following command. The public example starts with an empty task list.
 
 ```console
 cd research-workspace
@@ -95,17 +95,12 @@ A project can start with just a question and a source map. Add a queue profile w
 
 - **Resume a study.** Read the final dated entry in the project journal, follow its evidence link, and pick up the next action.
 - **Run experiments.** Link a separate code repository and define commands, data locations, acceptance criteria, and resource limits in project-specific profiles.
-- **Verify and record results.** Check a result against the original task and its evidence. The Novartis profile appends committed results to the project journal and keeps lightweight recovery state.
+- **Verify and record results.** Check a result against the original task and its evidence.
 - **Schedule repeated rounds.** Inspect, run, pause, or resume a task through the host queue.
 
-## Example projects
+## Project journal
 
-| Project | What it demonstrates | Entry point |
-| --- | --- | --- |
-| Novartis | A local, patient-level five-fold survival prediction study with a locked scoring protocol | [Project brief](research-workspace/projects/novartis/problem.md) |
-| Cardiac electrophysiology | Neural ODE surrogate evaluation with an observation window and a held-out forecast horizon | [Project brief](research-workspace/projects/cardiac-ep/problem.md) |
-
-The clinical and cardiac profiles point to separate research repositories and data. This checkout contains their task definitions and fresh journals. Link your own inputs and verify your execution permissions before running those profiles.
+The [Cardiac](research-workspace/projects/cardiac-ep/CURRENT_STATE.md) and [Novartis](research-workspace/projects/novartis/CURRENT_STATE.md) examples show the same blank journal format. Copy the [template](research-workspace/templates/CURRENT_STATE.md) into your private project. Start with the question and the initial state, then append one dated entry per round with the finding, evidence and next action.
 
 ## Run a cluster experiment
 

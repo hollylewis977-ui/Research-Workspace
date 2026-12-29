@@ -2,14 +2,13 @@
 
 This agent runs research rounds and carries the last decision into the next experiment. Each project has its own research question, code repository, evidence and execution settings.
 
-## Open a project
+## Project journals
 
-- **Novartis survival prediction.** Open the [current round summary](projects/novartis/CURRENT_STATE.md) to see the latest result and next experiment. The [source map](projects/novartis/SOURCE_MAP.md) links to EMMS, the competition data and the five-fold scores.
-- **Cardiac electrophysiology.** Open the [project memory](projects/cardiac-ep/CURRENT_STATE.md) for the latest handoff. The [source map](projects/cardiac-ep/SOURCE_MAP.md) identifies the forecast experiments and their original records.
+The [Cardiac](projects/cardiac-ep/CURRENT_STATE.md) and [Novartis](projects/novartis/CURRENT_STATE.md) examples illustrate the [journal format](templates/CURRENT_STATE.md). Keep completed entries and their evidence in a private workspace.
 
 ## Check the queue
 
-From this folder, inspect the local Novartis queue with `python tools/research_queue.py status`. To inspect the cardiac task list, use `python tools/research_queue.py --config environments/cardiac-ep/queue.json list`. The [task guide](problems/readme.md) explains where a round writes its results.
+Run `python tools/research_queue.py status` from this folder to inspect the queue. The example profiles start empty. Follow the [task guide](problems/readme.md) to configure your own project.
 
 ## Continue after a result
 
@@ -17,7 +16,7 @@ The project journal is the handoff between Codex calls. A worker returns the out
 
 When the task remains eligible, the runner builds a fresh packet for Codex. It includes the original task and acceptance criteria, current task state, the source map, and a recent excerpt from the journal. The next worker checks the evidence it needs and turns the recorded next action into another bounded research step. The same sequence applies to local runs and results collected from an authorized Slurm job. For an interactive session, ask the agent to continue from the last verified journal entry.
 
-Read the [full continuation workflow](../README.md#how-the-agent-keeps-a-study-moving) for the diagram and a worked comparison. Use the [task guide](problems/readme.md) to locate task definitions and their evidence.
+Read the [full continuation workflow](../README.md#how-the-agent-keeps-a-study-moving) for the diagram. Use the [task guide](problems/readme.md) to locate task definitions and their evidence.
 
 ## Slurm workflow
 
@@ -48,7 +47,6 @@ Use the project's approved remote paths and credentials through private configur
 - [environments](environments/) holds each project's queue and workspace profiles. [problems](problems/) holds its task definitions and acceptance criteria.
 - [agents](agents/) contains research and verification instructions. [templates](templates/) provides document and result formats. [tools](tools/) runs and checks the agent. Experiment code belongs in the repository linked by each project.
 - `artifacts/` holds local experiment outputs and round records. The runner creates it when needed. `runs/` holds process locks, logs and runtime dependencies.
-- [Cardiac evidence](evidence/cardiac/README.md) and [Novartis evidence](evidence/novartis/README.md) index the historical supporting material.
 
 GitHub Actions checks the source inventory in [MANIFEST.sha256](MANIFEST.sha256). After changing workspace source files, run `python tools/update_manifest.py write` and then `python tools/update_manifest.py check` from this folder.
 

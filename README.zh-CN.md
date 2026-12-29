@@ -36,7 +36,7 @@ python research-workspace/tools/cardiac_workspace.py new-project river-flow --qu
 
 ### 查看队列
 
-从仓库根目录执行以下命令，可以查看内置 Novartis 配置注册了哪些任务，以及每个任务的当前状态。这一步只查看队列。
+从仓库根目录执行以下命令查看队列。公开示例的初始任务列表为空。
 
 ```console
 cd research-workspace
@@ -99,17 +99,12 @@ flowchart TD
 
 - **接续研究。** 阅读最后一条带日期的记录，打开证据，继续其中写明的下一步。
 - **运行实验。** 连接项目的代码仓库，在配置中指定命令、数据位置、验收条件和资源限制。
-- **核验结果。** 根据原始任务和实际证据审查结论。Novartis 配置将已核验的轮次追加到项目记录，同时保存少量用于恢复运行的状态。
+- **核验结果。** 根据原始任务和实际证据审查结论。
 - **安排多轮工作。** 通过工作区队列查看、运行、暂停或恢复任务。
 
-## 内置项目
+## 项目日志
 
-| 项目 | 可以参考的做法 | 从哪里开始 |
-| --- | --- | --- |
-| Novartis 乳腺癌生存预测 | 固定评分规则，按患者做本地五折验证。 | [项目说明](research-workspace/projects/novartis/problem.md) |
-| 心脏电生理 | 用神经常微分方程代理模型，从给定的观测时间窗预测留出的后续时段。 | [项目说明](research-workspace/projects/cardiac-ep/problem.md) |
-
-这两个项目的配置指向各自的研究代码和数据。公开仓库提供任务定义和供新研究使用的项目记录。运行前，请接入自己的输入，并核对项目的执行权限。
+[心脏项目](research-workspace/projects/cardiac-ep/CURRENT_STATE.md)和 [Novartis](research-workspace/projects/novartis/CURRENT_STATE.md) 展示同一份空白日志格式。把[模板](research-workspace/templates/CURRENT_STATE.md)复制到自己的私有项目中，先写研究问题和起始状态，再按日期逐轮追加结论、证据链接和下一步。
 
 ## 在集群上运行实验
 

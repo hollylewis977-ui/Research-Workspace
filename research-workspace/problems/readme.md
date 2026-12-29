@@ -1,9 +1,7 @@
 # Research tasks
 
-A task defines the question, permitted work and acceptance criteria. Select a queue profile to see which tasks the agent can run.
+A task defines a question, the permitted work and the acceptance criteria. The public Cardiac and Novartis profiles start with empty queues.
 
-- [Mathematics tasks](math/items/) use the [mathematics queue](../environments/math/queue.json) and the [embedded proof protocols](../agents/math/protocols/).
-- [Novartis tasks](novartis/items/) use the [local research queue](../environments/novartis/queue.json). The [one-round profile](../environments/novartis/one-round.json) uses the same tasks, results and lock with a one-round budget.
-- [Cardiac tasks](cardiac-research/items/) use the [cardiac queue](../environments/cardiac-ep/queue.json). Read the [execution guide](cardiac-research/README.md) for the server and job requirements.
+Use the [project setup guide](../AGENTS.md#start-a-project) to configure a task in your private workspace. The runner keeps recovery state in the configured artifact directory and appends verified outcomes to the [project journal](../templates/CURRENT_STATE.md).
 
-The file `state.json` under `artifacts/<project>/queue/<task>/` tracks the active round and lets the worker resume. Novartis appends its research history only to the [project journal](../projects/novartis/CURRENT_STATE.md). The evidence links open individual results and saved outputs. Other queue profiles may also maintain a task-level progress file and verification ledger.
+[Mathematics tasks](math/items/) use the [mathematics queue](../environments/math/queue.json) and the [embedded proof protocols](../agents/math/protocols/).

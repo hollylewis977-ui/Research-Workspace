@@ -160,7 +160,7 @@ class QueueTests(unittest.TestCase):
                 self.assertEqual(profile, queue.load_config(queue.ROOT/old))
                 self.assertEqual(profile['workspace'], queue.ROOT)
                 self.assertEqual(profile['state_dir'], queue.ROOT/'artifacts'/new.split('/')[0]/'queue')
-                self.assertTrue(queue.discover(profile))
+                self.assertEqual(queue.discover(profile), [])
 
     def test_launch_budget_preserves_state_for_next_launch(self):
         self.config['max_rounds']=1

@@ -2,17 +2,10 @@
   "schema_version": 1,
   "project_id": "cardiac-ep",
   "project_memory_mode": "journal",
-  "project_root": "../NeuralODE",
-  "data_dir": "code/NeuralODE/data/750sample/batch_v10/data",
-  "runs_dir": "runs/cardiac-ep-experiments",
-  "threads": 1,
+  "project_root": ".",
+  "data_dir": "data",
+  "runs_dir": "runs/cardiac-ep",
   "source_roots": [],
   "entrypoints": [],
-  "tasks": {},
-  "expected_data": {
-    "batches": 25,
-    "samples_per_batch": 30,
-    "frames": 1001,
-    "nodes": 43573
-  }
+  "tasks": {}
 }

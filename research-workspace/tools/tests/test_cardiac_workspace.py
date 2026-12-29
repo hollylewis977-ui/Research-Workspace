@@ -202,15 +202,15 @@ class WorkspaceTests(unittest.TestCase):
                     cardiac.npy_header(io.BytesIO(content))
 
     def test_packet_is_bounded_and_contains_real_source_context(self):
-        result = cardiac.packet("Inspect the AR baseline", cardiac.ROOT / "cardiac-ep-workspace.json")
+        result = cardiac.packet("Inspect the project journal", cardiac.ROOT / "cardiac-ep-workspace.json")
         cardiac_memory = str(Path("projects/cardiac-ep/CURRENT_STATE.md"))
         registry_memory = str(Path("projects/novartis/CURRENT_STATE.md"))
         self.assertIn("Source: " + cardiac_memory, result)
         self.assertNotIn("Source: " + registry_memory, result)
-        registry = cardiac.packet("Inspect the registry baseline", cardiac.ROOT / "cardiac-workspace.json")
+        registry = cardiac.packet("Inspect the project journal", cardiac.ROOT / "cardiac-workspace.json")
         self.assertIn("Source: " + registry_memory, registry)
         self.assertNotIn("Source: " + cardiac_memory, registry)
-        self.assertIn("EMMS/scripts/novartis/", registry)
+        self.assertIn("Source: " + str(Path("projects/novartis/SOURCE_MAP.md")), registry)
         self.assertLessEqual(len(result.encode("utf-8")), 32768)
 
 

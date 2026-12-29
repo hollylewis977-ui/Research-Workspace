@@ -1,7 +1,13 @@
-# Novartis survival prediction
+# Project brief
 
-Predict which patients experience breast cancer progression earlier, using clinical information available by day 99. The labeled registry contains 1,146 patients and 606 progression events.
+## Question
 
-Use one patient-level five-fold split, stratified by PROGRESS, with shuffle enabled, seed 123, and the original row order of train.csv. The target is an unrounded arithmetic mean Harrell C-index strictly above 0.73 across the five folds. Each patient contributes one held-out risk prediction.
+Describe the outcome and the population, system or dataset it applies to.
 
-Fit preprocessing, loss terms, and supervised corrections within the training fold. Patient identifiers are for alignment. Develop new methods independently with the local data and project code. This task runs locally and does not submit to Kaggle.
+## Evaluation
+
+State the comparator, input boundary and measure of success. Record the split or test conditions another researcher needs to reproduce the evaluation.
+
+## Scope
+
+Describe the available resources and authorized execution environment.

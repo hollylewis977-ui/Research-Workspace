@@ -8,8 +8,8 @@ Select the project from the user's request, files or conversation. For “contin
 
 ## Available projects
 
-- **Cardiac electrophysiology** (`cardiac-ep`). Compare neural ODE forecasts of cardiac voltage and calcium. Use the [brief](projects/cardiac-ep/problem.md) for the forecast horizon and the [execution guide](problems/cardiac-research/README.md) for the relevant server and job permissions.
-- **Novartis breast cancer survival prediction** (`novartis`). Develop clinical features and compare EMMS survival models using patient-level validation. The [brief](projects/novartis/problem.md) specifies the evaluation, and the [source map](projects/novartis/SOURCE_MAP.md) locates the code, data and verifier.
+- **Cardiac electrophysiology** (`cardiac-ep`). See the [journal format](projects/cardiac-ep/CURRENT_STATE.md).
+- **Novartis** (`novartis`). See the [journal format](projects/novartis/CURRENT_STATE.md).
 - **Mathematics and mathematical writing** (`math`). Use the [mathematics index](archive/math-framework/README.md) to locate proof protocols, examples, writing skills and standalone restoration instructions. The [math workbench](agents/math/README.md) runs them from this agent. Use the [paper study guide](.agents/skills/math-paper-study-guide/SKILL.md) to reconstruct a paper's argument and the [writing skill](.agents/skills/math-paper-writing/SKILL.md) to draft or revise a manuscript. These workflows are available to every project. Keep the manuscript and evidence with the project that owns the result.
 
 ## Mathematical work
@@ -152,7 +152,7 @@ For authorized remote compute, use the [standard Slurm template](slurm/job.sbatc
 
 Before writing code, open the selected project's source map and locate its research repository. Keep the agent's `tools/` directory for queue management, validation of the workspace and other tools shared across projects.
 
-Use the research repository's existing [NeuralODE layout](https://github.com/hollylewis977-ui/NeuralODE). Keep training and evaluation entry points in `scripts/`, model implementations in `models/<family>/`, parameter sets and data-loading settings in `configs/`, and regression checks in `tests/`. Use `slurm/` for an authorized cluster job and the repository's visualization directory for plotting code when needed. Read data from the location in the source map.
+Keep training and evaluation entry points in `scripts/`, model implementations in `models/<family>/`, parameter sets and data-loading settings in `configs/`, and regression checks in `tests/`. Use `slurm/` for an authorized cluster job and the repository's visualization directory for plotting code when needed. Read data from the location in the source map.
 
 Find the existing entry point for the question first. Reuse it across rounds and put parameter changes in a named configuration. Give a new method a descriptive name that remains meaningful across runs.
 

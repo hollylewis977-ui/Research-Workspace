@@ -1,7 +1,13 @@
-# Novartis sources
+# Project source map
 
-Use a sibling [EMMS repository](https://github.com/hollylewis977-ui/EMMS). The local entry points are under `EMMS/scripts/novartis/`, with shared models under `EMMS/models/` and experiment settings under `EMMS/configs/`.
+## Code and data
 
-The [competition data page](https://www.kaggle.com/competitions/novartis-breastcancer/data) supplies the input specification. Point the workspace profile to your authorized data directory and follow the [evaluation protocol](problem.md). Start from the [project journal](CURRENT_STATE.md) or inspect the [queue profile](../../environments/novartis/queue.json).
+Link to the research repository, data location and main entry point. Explain which directory holds new experiment code.
 
-See the local EMMS repository under `results/novartis/` for benchmark outputs.
+## Reproduce a result
+
+Give the working directory, command, configuration and expected output for a representative run.
+
+## Find the latest round
+
+Link to the queue state, experiment outputs and current project memory.
