@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Research Workspace is a file-based research agent for projects that span more than one conversation or experiment. It keeps the research question, code location, evaluation rules, evidence, and next decision together. Use it interactively with an agent or run bounded research rounds with the Codex CLI.
+Set a research goal and start the runner. Research Workspace can then investigate it across multiple rounds without a new prompt from you after each result. Codex examines the evidence, decides what to test next, and runs the next experiment. It records what it learned in the project journal and keeps working within the limits you set.
 
 [Quick start](#quick-start) · [Research rounds](#how-the-agent-keeps-a-study-moving) · [Conversation prompts](#use-it-in-a-conversation) · [Slurm](#run-a-cluster-experiment) · [Writing](#write-from-verified-results)
 
