@@ -11,7 +11,7 @@ Read the [host README](../../README.md#work-on-mathematics) for the supported ta
 
 ## Run from the host workspace
 
-The commands below assume the current directory is `cardiac-workspace`. From this README's directory, run `cd ../..` first.
+The commands below assume the current directory is `research-workspace`. From this README's directory, run `cd ../..` first.
 
 Mathematical calculations use the upstream Conda environment `graphlab` (created with Python 3.11). To inspect the interpreter selected on this machine, run `python agents/math/workbench.py python -- -c "import sys; print(sys.version, sys.executable)"`. The original environment and optional native scheduler are documented in the [setup guide](../../docs/math/setup.md).
 

@@ -14,9 +14,9 @@ Research Workspace is a file-based research agent for projects that span more th
 
 | Project | What it demonstrates | Entry point |
 | --- | --- | --- |
-| Mathematics | Finite-tree proof review and exact Hessian calculations, with proof and writing workflows | [Math index](cardiac-workspace/archive/math-framework/README.md) |
-| Novartis | A local, patient-level five-fold survival prediction study with a locked scoring protocol | [Project brief](cardiac-workspace/projects/novartis/problem.md) |
-| Cardiac electrophysiology | Neural ODE surrogate evaluation with an observation window and a held-out forecast horizon | [Project brief](cardiac-workspace/projects/cardiac-ep/problem.md) |
+| Mathematics | Finite-tree proof review and exact Hessian calculations, with proof and writing workflows | [Math index](research-workspace/archive/math-framework/README.md) |
+| Novartis | A local, patient-level five-fold survival prediction study with a locked scoring protocol | [Project brief](research-workspace/projects/novartis/problem.md) |
+| Cardiac electrophysiology | Neural ODE surrogate evaluation with an observation window and a held-out forecast horizon | [Project brief](research-workspace/projects/cardiac-ep/problem.md) |
 
 The mathematical example is self-contained. The clinical and cardiac profiles point to separate research repositories and data. This checkout contains their task definitions and fresh journals. Link your own inputs and verify your execution permissions before running those profiles.
 
@@ -26,26 +26,26 @@ Use Python 3.11 or later. The mathematics launcher follows the original Conda `g
 
 ```console
 conda create -n graphlab python=3.11 -y
-python cardiac-workspace/agents/math/workbench.py example
-python cardiac-workspace/tools/research_queue.py --config cardiac-workspace/environments/math/queue.json packet tree-proof
+python research-workspace/agents/math/workbench.py example
+python research-workspace/tools/research_queue.py --config research-workspace/environments/math/queue.json packet tree-proof
 ```
 
-The example checks 60 cases with exact rational arithmetic and two negative controls. For the proof workflow, read the [finite-tree example](cardiac-workspace/examples/tree-edge-count/README.md). The [host guide](cardiac-workspace/README.md) links to paper study, writing, conjecture tracking, and the original math environment.
+The example checks 60 cases with exact rational arithmetic and two negative controls. For the proof workflow, read the [finite-tree example](research-workspace/examples/tree-edge-count/README.md). The [host guide](research-workspace/README.md) links to paper study, writing, conjecture tracking, and the original math environment.
 
 ## Start a project
 
 ```console
-python cardiac-workspace/tools/cardiac_workspace.py new-project river-flow --question "Which method best predicts next-day river flow?"
+python research-workspace/tools/cardiac_workspace.py new-project river-flow --question "Which method best predicts next-day river flow?"
 ```
 
-This creates four notes under `cardiac-workspace/projects/river-flow/`.
+This creates four notes under `research-workspace/projects/river-flow/`.
 
 - `problem.md` states the question, scope, and acceptance criteria.
 - `SOURCE_MAP.md` points to code, inputs, configuration, and reproduction commands.
 - `claim-map.md` states what the evidence supports and what remains open.
 - `CURRENT_STATE.md` records completed work and the next action in date order.
 
-Link an existing research repository, or create a sibling repository named after the project when starting from scratch. Put training and evaluation entry points under `scripts/`, model implementations under `models/`, experiment settings under `configs/`, tests under `tests/`, and reusable results under `results/`. Add a workspace and queue profile when the project needs automated rounds. [Host agent instructions](cardiac-workspace/AGENTS.md#start-a-project)
+Link an existing research repository, or create a sibling repository named after the project when starting from scratch. Put training and evaluation entry points under `scripts/`, model implementations under `models/`, experiment settings under `configs/`, tests under `tests/`, and reusable results under `results/`. Add a workspace and queue profile when the project needs automated rounds. [Host agent instructions](research-workspace/AGENTS.md#start-a-project)
 
 ## Repository layout
 
@@ -53,7 +53,7 @@ Link an existing research repository, or create a sibling repository named after
 .
 ├── AGENTS.md                Entry point and project routing
 ├── CODEX.md                 Researcher's development preferences
-└── cardiac-workspace/
+└── research-workspace/
     ├── agents/              Research, mathematical, and verification protocols
     ├── environments/        Workspace and queue profiles
     ├── examples/            Worked proofs and reproducible calculations
@@ -70,7 +70,7 @@ Run outputs belong in the project's artifact directory and can be cited from its
 The repository checks its source manifest and runs the host test suite on Windows and Linux.
 
 ```console
-cd cardiac-workspace
+cd research-workspace
 python tools/update_manifest.py check
 python -m unittest discover -s tools/tests
 ```

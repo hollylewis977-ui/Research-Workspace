@@ -1,4 +1,4 @@
-name: cardiac-workspace-checks
+name: research-workspace-checks
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     defaults:
       run:
-        working-directory: cardiac-workspace
+        working-directory: research-workspace
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

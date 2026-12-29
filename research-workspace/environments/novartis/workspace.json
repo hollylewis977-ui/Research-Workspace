@@ -19,7 +19,7 @@
   "tasks": {
     "temporal-ablation": {
       "description": "Historical comparison of early and late observation windows across nine registry splits.",
-      "cwd": "cardiac-workspace",
+      "cwd": "research-workspace",
       "argv": [
         "{python}",
         "../EMMS/scripts/novartis/novartis_round.py",
